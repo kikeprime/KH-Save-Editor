@@ -6,7 +6,7 @@ export function create_flags() {
             <input
                 type="checkbox"
                 value=${1 << 3}
-                ${window.kh1.journal_unlock.value & (1 << 3) ? "checked" : ""}
+                ${kh1.journal_unlock.value & (1 << 3) ? "checked" : ""}
             >
             Jiminy's Journal unlocked
         </label>
@@ -14,7 +14,7 @@ export function create_flags() {
             <input
                 type="checkbox"
                 value=${1 << 0}
-                ${window.kh1.journal_unlock.value & (1 << 0) ? "checked" : ""}
+                ${kh1.journal_unlock.value & (1 << 0) ? "checked" : ""}
             >
             Heartless are powered up
         </label>
@@ -22,7 +22,7 @@ export function create_flags() {
             <input
                 type="checkbox"
                 value=${1 << 1}
-                ${window.kh1.journal_unlock.value & (1 << 1) ? "checked" : ""}
+                ${kh1.journal_unlock.value & (1 << 1) ? "checked" : ""}
             >
             Gummi Ship Save Point option is usable
         </label>
@@ -38,8 +38,8 @@ function flags_callbacks() {
     const journal_unlock = document.getElementById("journal_unlock");
     journal_unlock.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.journal_unlock.value |= e.target.value;
+            kh1.journal_unlock.value |= e.target.value;
         else
-            window.kh1.journal_unlock.value &= ~e.target.value;
+            kh1.journal_unlock.value &= ~e.target.value;
     });
 }

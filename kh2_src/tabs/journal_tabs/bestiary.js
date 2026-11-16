@@ -8,7 +8,7 @@ export function create_bestiary() {
                 <option value="The Heartless">The Heartless</option>
                 <option value="The Nobodies">The Nobodies</option>
                 <option value="Reaction Commands">Reaction Commands</option>
-                <option value="Limits">${window.kh2.fm ? "Limits" : "Combo Attacks"}</option>
+                <option value="Limits">${kh2.fm ? "Limits" : "Combo Attacks"}</option>
             </select>
         </div>
         <div id="kh2jbdiv"></div>
@@ -43,33 +43,33 @@ function create_heartless() {
     const heartless = `
     <div id="heartless">
         ${
-            window.kh2.heartless_list
-                .filter((k) => window.kh2.heartless_dict[k] < window.kh2.heartless.length)
+            kh2.heartless_list
+                .filter((k) => kh2.heartless_dict[k] < kh2.heartless.length)
                 .map((label) => `
                 <label style="display: flex; gap: 10px; align-items: center">
                     ${label}:
                     <input
                         type="number"
-                        name=${window.kh2.heartless_dict[label]}
+                        name=${kh2.heartless_dict[label]}
                         min=0
                         max=999999
                         step=1
-                        value=${window.kh2.heartless[window.kh2.heartless_dict[label]]}
+                        value=${kh2.heartless[kh2.heartless_dict[label]]}
                     >
                 </label>`)
                 .join("")
         }
     </div>`;
     function world(x) {
-        return window.kh2.boss_dict[x]["world"]
+        return kh2.boss_dict[x]["world"]
     }
     function flag(x) {
-        return window.kh2.progress_dict[world(x)][window.kh2.boss_dict[x]["flag"]]
+        return kh2.progress_dict[world(x)][kh2.boss_dict[x]["flag"]]
     }
     const bosses = `
     <div id="progress">
         ${
-            window.kh2.boss_list
+            kh2.boss_list
                 .filter((k) => k != "Twilight Thorn")
                 .map((label) => `
                 <label style="display: flex; align-items: center">
@@ -77,7 +77,7 @@ function create_heartless() {
                         type="checkbox"
                         name="${world(label)}"
                         value=${flag(label)}
-                        ${window.kh2.progress[world(label)][Math.floor(flag(label) / 16)] & (1 << flag(label) % 16) ? "checked" : ""}
+                        ${kh2.progress[world(label)][Math.floor(flag(label) / 16)] & (1 << flag(label) % 16) ? "checked" : ""}
                     >
                     ${label}
                 </label>`)
@@ -98,8 +98,8 @@ function heartless_callbacks() {
     const heartless = document.getElementById("heartless");
     heartless.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh2.heartless[e.target.name] = e.target.value;
-        e.target.value = window.kh2.heartless[e.target.name];
+            kh2.heartless[e.target.name] = e.target.value;
+        e.target.value = kh2.heartless[e.target.name];
     });
 }
 
@@ -108,32 +108,32 @@ function create_nobodies() {
     const nobodies = `
     <div id="nobodies">
         ${
-            window.kh2.nobody_list
+            kh2.nobody_list
                 .map((label) => `
                 <label style="display: flex; gap: 10px; align-items: center">
                     ${label}:
                     <input
                         type="number"
-                        name=${window.kh2.nobody_dict[label]}
+                        name=${kh2.nobody_dict[label]}
                         min=0
                         max=999999
                         step=1
-                        value=${window.kh2.nobodies[window.kh2.nobody_dict[label]]}
+                        value=${kh2.nobodies[kh2.nobody_dict[label]]}
                     >
                 </label>`)
                 .join("")
         }
     </div>`;
     function world(x) {
-        return window.kh2.boss_dict[x]["world"]
+        return kh2.boss_dict[x]["world"]
     }
     function flag(x) {
-        return window.kh2.progress_dict[world(x)][window.kh2.boss_dict[x]["flag"]]
+        return kh2.progress_dict[world(x)][kh2.boss_dict[x]["flag"]]
     }
     const bosses = `
     <div id="progress">
         ${
-            window.kh2.boss_list
+            kh2.boss_list
                 .filter((k) => k == "Twilight Thorn")
                 .map((label) => `
                 <label style="display: flex; align-items: center">
@@ -141,7 +141,7 @@ function create_nobodies() {
                         type="checkbox"
                         name="${world(label)}"
                         value=${flag(label)}
-                        ${window.kh2.progress[world(label)][Math.floor(flag(label) / 16)] & (1 << flag(label) % 16) ? "checked" : ""}
+                        ${kh2.progress[world(label)][Math.floor(flag(label) / 16)] & (1 << flag(label) % 16) ? "checked" : ""}
                     >
                     ${label}
                 </label>`)
@@ -163,9 +163,9 @@ function progress_flags_callbacks() {
     progress.addEventListener("change", (e) => {
         const w = e.target.name
         if (e.target.checked)
-            window.kh2.progress[w][Math.floor(e.target.value / 16)] |= (1 << e.target.value % 16);
+            kh2.progress[w][Math.floor(e.target.value / 16)] |= (1 << e.target.value % 16);
         else
-            window.kh2.progress[w][Math.floor(e.target.value / 16)] &= ~(1 << e.target.value % 16);
+            kh2.progress[w][Math.floor(e.target.value / 16)] &= ~(1 << e.target.value % 16);
     });
 }
 
@@ -173,8 +173,8 @@ function nobodies_callbacks() {
     const nobodies = document.getElementById("nobodies");
     nobodies.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh2.nobodies[e.target.name] = e.target.value;
-        e.target.value = window.kh2.nobodies[e.target.name];
+            kh2.nobodies[e.target.name] = e.target.value;
+        e.target.value = kh2.nobodies[e.target.name];
     });
 }
 
@@ -183,8 +183,8 @@ function create_rcs() {
     const rcs = `
     <div id="rcs">
         ${
-            Object.entries(window.kh2.rc_list_dict)
-                .filter(([label, value]) => window.kh2.rc_dict[value[0]] < window.kh2.rc_usage.length)
+            Object.entries(kh2.rc_list_dict)
+                .filter(([label, value]) => kh2.rc_dict[value[0]] < kh2.rc_usage.length)
                 .map(([label, value]) => `
                 <div style="-webkit-text-size-adjust: 100%; text-size-adjust: 100%;">
                     <h3>${label}:</h3>
@@ -195,11 +195,11 @@ function create_rcs() {
                                 ${rc}:
                                 <input
                                     type="number"
-                                    name=${window.kh2.rc_dict[rc]}
+                                    name=${kh2.rc_dict[rc]}
                                     min=0
                                     max=9999
                                     step=1
-                                    value=${window.kh2.rc_usage[window.kh2.rc_dict[rc]]}
+                                    value=${kh2.rc_usage[kh2.rc_dict[rc]]}
                                 >
                             </label>`)
                             .join("")
@@ -219,8 +219,8 @@ function rcs_callbacks() {
     const rcs = document.getElementById("rcs");
     rcs.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh2.rc_usage[e.target.name] = e.target.value;
-        e.target.value = window.kh2.rc_usage[e.target.name];
+            kh2.rc_usage[e.target.name] = e.target.value;
+        e.target.value = kh2.rc_usage[e.target.name];
     });
 }
 
@@ -229,18 +229,18 @@ function create_limits() {
     const limit_usage = `
     <div id="limit_usage">
         ${
-            window.kh2.limit_list
-                .filter((k) => window.kh2.limit_dict[k] < window.kh2.limit_usage.length)
+            kh2.limit_list
+                .filter((k) => kh2.limit_dict[k] < kh2.limit_usage.length)
                 .map((label) => `
                 <label style="display: flex; gap: 10px; align-items: center">
                     ${label}:
                     <input
                         type="number"
-                        name=${window.kh2.limit_dict[label]}
+                        name=${kh2.limit_dict[label]}
                         min=0
                         max=999999
                         step=1
-                        value=${window.kh2.limit_usage[window.kh2.limit_dict[label]]}
+                        value=${kh2.limit_usage[kh2.limit_dict[label]]}
                     >
                 </label>`)
                 .join("")
@@ -258,7 +258,7 @@ function limit_usage_callbacks() {
     const limit_usage = document.getElementById("limit_usage");
     limit_usage.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh2.limit_usage[e.target.name] = e.target.value;
-        e.target.value = window.kh2.limit_usage[e.target.name];
+            kh2.limit_usage[e.target.name] = e.target.value;
+        e.target.value = kh2.limit_usage[e.target.name];
     });
 }

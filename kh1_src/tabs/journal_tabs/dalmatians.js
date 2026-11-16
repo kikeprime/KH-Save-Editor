@@ -6,7 +6,7 @@ export function create_dalmatians() {
             <input
                 type="checkbox"
                 id="dalmatian_event"
-                ${window.kh1.dalmatian_event.value == 1 ? "checked" : ""}
+                ${kh1.dalmatian_event.value == 1 ? "checked" : ""}
             >
             Watched all puppies event
         </label>
@@ -14,7 +14,7 @@ export function create_dalmatians() {
             <input
                 type="checkbox"
                 id="dalmatian_gift_ready"
-                ${window.kh1.dalmatian_gift_ready.value == 1 ? "checked" : ""}
+                ${kh1.dalmatian_gift_ready.value == 1 ? "checked" : ""}
             >
             Pongo & Perdita has a gift for you
         </label>
@@ -28,7 +28,7 @@ export function create_dalmatians() {
         "Megalixir",
         "Orichalcum",
         "Ultima-G",
-        window.kh1.fm ? "Tech Boost" : "Ribbon",
+        kh1.fm ? "Tech Boost" : "Ribbon",
         "Gummi Set & Aero Upgrade",
     ];
     let gifts = `<div id="dalmatian_gifts">`;
@@ -38,7 +38,7 @@ export function create_dalmatians() {
             <input
                 type="checkbox"
                 name=${i}
-                ${window.kh1.dalmatian_gifts[i] == 1 ? "checked" : ""}
+                ${kh1.dalmatian_gifts[i] == 1 ? "checked" : ""}
             >
             ${gift_list[i]}
         </label>`;
@@ -56,7 +56,7 @@ export function create_dalmatians() {
                 type="checkbox"
                 name=${idx}
                 value=${1 << (7 - bit)}
-                ${window.kh1.dalmatians[idx] & (1 << (7 - bit)) ? "checked" : ""}
+                ${kh1.dalmatians[idx] & (1 << (7 - bit)) ? "checked" : ""}
             >
             ${"Puppy " + String(i + 1)}
         </label>`;
@@ -80,29 +80,29 @@ function dalmatians_callbacks() {
     const dalmatian_event = document.getElementById("dalmatian_event");
     dalmatian_event.addEventListener("change", () => {
         if (dalmatian_event.checked)
-            window.kh1.dalmatian_event.value = 1;
+            kh1.dalmatian_event.value = 1;
         else
-            window.kh1.dalmatian_event.value = 0;
+            kh1.dalmatian_event.value = 0;
     });
     const dalmatian_gift_ready = document.getElementById("dalmatian_gift_ready");
     dalmatian_gift_ready.addEventListener("change", () => {
         if (dalmatian_gift_ready.checked)
-            window.kh1.dalmatian_gift_ready.value = 1;
+            kh1.dalmatian_gift_ready.value = 1;
         else
-            window.kh1.dalmatian_gift_ready.value = 0;
+            kh1.dalmatian_gift_ready.value = 0;
     });
     const dalmatian_gifts = document.getElementById("dalmatian_gifts");
     dalmatian_gifts.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.dalmatian_gifts[e.target.name] = 1;
+            kh1.dalmatian_gifts[e.target.name] = 1;
         else
-            window.kh1.dalmatian_gifts[e.target.name] = 0;
+            kh1.dalmatian_gifts[e.target.name] = 0;
     });
     const dalmatians = document.getElementById("dalmatians");
     dalmatians.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.dalmatians[e.target.name] |= e.target.value;
+            kh1.dalmatians[e.target.name] |= e.target.value;
         else
-            window.kh1.dalmatians[e.target.name] &= ~e.target.value;
+            kh1.dalmatians[e.target.name] &= ~e.target.value;
     });
 }

@@ -1,7 +1,7 @@
 export function create_characters() {
     const kh1div = document.getElementById("kh1div");
     const ignored = new Set(["Winnie the Pooh", "None"]);
-    const char_options = Object.entries(window.kh1.character_dict)
+    const char_options = Object.entries(kh1.character_dict)
         .filter(([label]) => !ignored.has(label))
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
@@ -66,7 +66,7 @@ function create_character(id, tab) {
 
 function create_stats(id) {
     const kh1chardiv = document.getElementById("kh1chardiv");
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const exp = `
     <div>
         <h3>EXP:</h3>
@@ -206,7 +206,7 @@ function create_stats(id) {
         magbox += `
         <label style="display: flex; align-items: center">
             <input type="checkbox" value=${1 << i} ${magcheck(i)}>
-            ${window.kh1.magicnames[i]}
+            ${kh1.magicnames[i]}
         </label>`
     }
     const magic = `
@@ -214,7 +214,7 @@ function create_stats(id) {
         <h3>Spells:</h3>
         ${magbox}
     </div>`;
-    const res = Object.entries(window.kh1.resistance_dict)
+    const res = Object.entries(kh1.resistance_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
@@ -236,8 +236,8 @@ function create_stats(id) {
     kh1chardiv.innerHTML = `
     <div>
         <div style="display: flex; gap: 20px">
-            ${exp}
             ${level}
+            ${exp}
         </div>
         <div style="display: flex; gap: 20px">
             ${hp}
@@ -253,14 +253,14 @@ function create_stats(id) {
             ${strength}
             ${defense}
         </div>
-        ${magic}
         ${resistances}
+        ${magic}
     </div>`;
     stats_callbacks(id);
 }
 
 function stats_callbacks(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const exp = document.getElementById("exp");
     exp.addEventListener("change", () => {
         if (exp.validity.valid)
@@ -345,15 +345,15 @@ function stats_callbacks(id) {
 }
 
 function create_equipment(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const kh1chardiv = document.getElementById("kh1chardiv");
-    const weapon_options = Object.entries(window.kh1.weapon_dict)
+    const weapon_options = Object.entries(kh1.weapon_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
-    const accessory_options = Object.entries(window.kh1.accessory_dict)
+    const accessory_options = Object.entries(kh1.accessory_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
-    const item_options = Object.entries(window.kh1.item1_dict)
+    const item_options = Object.entries(kh1.item1_dict)
         .filter(([label, value]) => value < 0x09)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
@@ -413,16 +413,22 @@ function create_equipment(id) {
     kh1chardiv.innerHTML = `
     <div>
         ${weapon}
-        ${accessoryslots}
-        ${accessories}
-        ${itemslots}
-        ${items}
+        <div style="display: flex; gap: 20px">
+            <div>
+                ${accessoryslots}
+                ${accessories}
+            </div>
+            <div>
+                ${itemslots}
+                ${items}
+            </div>
+        </div>
     </div>`;
     equipment_callbacks(id);
 }
 
 function equipment_callbacks(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const weapon = document.getElementById("weapon");
     weapon.value = c.weapon.value;
     weapon.addEventListener("change", () => {
@@ -457,9 +463,9 @@ function equipment_callbacks(id) {
 }
 
 function create_abilities(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const kh1chardiv = document.getElementById("kh1chardiv");
-    const ability_options = Object.entries(window.kh1.ability_dict)
+    const ability_options = Object.entries(kh1.ability_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     let abilities = "";
@@ -482,7 +488,7 @@ function create_abilities(id) {
 }
 
 function ability_callbacks(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const abilities = document.getElementById("abilities");
     abilities.querySelectorAll("select").forEach(select => {
         select.value = c.abilities[select.name] & ~(1 << 7);
@@ -505,12 +511,12 @@ function ability_callbacks(id) {
 
 function create_shared_abilities() {
     const kh1chardiv = document.getElementById("kh1chardiv");
-    const ability_options = Object.entries(window.kh1.ability_dict)
+    const ability_options = Object.entries(kh1.ability_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     let shared_abilities = "";
     for (let i = 0; i < 48; i++) {
-        const checked = window.kh1.shared_abilities[i] & (1 << 7) ? "" : "checked";
+        const checked = kh1.shared_abilities[i] & (1 << 7) ? "" : "checked";
         shared_abilities += `
         <div style="display: flex; align-items: center">
             <input class="kh2-ability" type="checkbox" value=${i} ${checked}>
@@ -530,20 +536,20 @@ function create_shared_abilities() {
 function shared_ability_callbacks() {
     const shared_abilities = document.getElementById("shared_abilities");
     shared_abilities.querySelectorAll("select").forEach(select => {
-        select.value = window.kh1.shared_abilities[select.name] & ~(1 << 7);
+        select.value = kh1.shared_abilities[select.name] & ~(1 << 7);
     });
     shared_abilities.addEventListener("change", (e) => {
         if (e.target.type != "checkbox") {
-            const unchecked = window.kh1.shared_abilities[e.target.name] & (1 << 7);
-            window.kh1.shared_abilities[e.target.name] = e.target.value;
+            const unchecked = kh1.shared_abilities[e.target.name] & (1 << 7);
+            kh1.shared_abilities[e.target.name] = e.target.value;
             if (unchecked)
-                window.kh1.shared_abilities[e.target.name] |= (1 << 7);
+                kh1.shared_abilities[e.target.name] |= (1 << 7);
         }
         else {
             if (e.target.checked)
-                window.kh1.shared_abilities[e.target.value] &= ~(1 << 7);
+                kh1.shared_abilities[e.target.value] &= ~(1 << 7);
             else
-                window.kh1.shared_abilities[e.target.value] |= (1 << 7);
+                kh1.shared_abilities[e.target.value] |= (1 << 7);
         }
     });
 }
@@ -579,13 +585,13 @@ function create_customize_sora() {
     for (let i = 0; i < 7; i++) {
         magiclevels += `
         <select name=${i}>
-            <option value=1>${window.kh1.magicnames[i]}</option>
-            <option value=2>${window.kh1.magicnames2[i]}</option>
-            <option value=3>${window.kh1.magicnames3[i]}</option>
+            <option value=1>${kh1.magicnames[i]}</option>
+            <option value=2>${kh1.magicnames2[i]}</option>
+            <option value=3>${kh1.magicnames3[i]}</option>
         </select>`;
     }
     magiclevels += "</div>";
-    const summon_options = Object.entries(window.kh1.summon_dict)
+    const summon_options = Object.entries(kh1.summon_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     let summons = `<div id="summons">`
@@ -611,32 +617,32 @@ function create_customize_sora() {
 function customize_sora_callbacks() {
     const shortcuts = document.getElementById("shortcuts");
     shortcuts.querySelectorAll("select").forEach(select => {
-        select.value = window.kh1.shortcuts[select.name];
+        select.value = kh1.shortcuts[select.name];
     });
     shortcuts.addEventListener("change", (e) => {
-        window.kh1.shortcuts[e.target.name] = e.target.value;
+        kh1.shortcuts[e.target.name] = e.target.value;
     });
     const magiclevels = document.getElementById("magiclevels");
     magiclevels.querySelectorAll("select").forEach(select => {
-        select.value = window.kh1.magiclevels[select.name];
+        select.value = kh1.magiclevels[select.name];
     });
     magiclevels.addEventListener("change", (e) => {
-        window.kh1.magiclevels[e.target.name] = e.target.value;
+        kh1.magiclevels[e.target.name] = e.target.value;
     });
     const summons = document.getElementById("summons");
     summons.querySelectorAll("select").forEach(select => {
-        select.value = window.kh1.summons[select.name];
+        select.value = kh1.summons[select.name];
     });
     summons.addEventListener("change", (e) => {
-        window.kh1.summons[e.target.name] = e.target.value;
+        kh1.summons[e.target.name] = e.target.value;
     });
 }
 
 function create_customize_party(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const kh1chardiv = document.getElementById("kh1chardiv");
     function customize_widgets(label, value) {
-        const options = Object.entries(window.kh1.customize_list[value["dict"]])
+        const options = Object.entries(kh1.customize_list[value["dict"]])
             .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
             .join("");
         return `
@@ -647,7 +653,7 @@ function create_customize_party(id) {
             </select>
         </div>`
     }
-    const customize = Object.entries(window.kh1.customize_dict[c.name])
+    const customize = Object.entries(kh1.customize_dict[c.name])
         .map(([label, value]) => customize_widgets(label, value))
         .join("");
     kh1chardiv.innerHTML = `
@@ -658,19 +664,19 @@ function create_customize_party(id) {
 }
 
 function customize_party_callbacks(id) {
-    const c = window.kh1.characters[id];
+    const c = kh1.characters[id];
     const customize = document.getElementById("customize");
     customize.querySelectorAll("select").forEach(select => {
-        const d = window.kh1.customize_dict[c.name][select.name]
+        const d = kh1.customize_dict[c.name][select.name]
         const offset = d["offset"];
         const bit = d["bit"];
-        select.value = (window.kh1.buffer[offset] >> bit) & 3;
+        select.value = (kh1.buffer[offset] >> bit) & 3;
     });
     customize.addEventListener("change", (e) => {
-        const d = window.kh1.customize_dict[c.name][e.target.name]
+        const d = kh1.customize_dict[c.name][e.target.name]
         const offset = d["offset"];
         const bit = d["bit"];
-        window.kh1.buffer[offset] &= ~(3 << bit);
-        window.kh1.buffer[offset] |= (e.target.value << bit);
+        kh1.buffer[offset] &= ~(3 << bit);
+        kh1.buffer[offset] |= (e.target.value << bit);
     });
 }

@@ -27,10 +27,10 @@ export function create_config() {
     </select>`;
     const datainstall = `
     <select id="datainstall">
-        <option value=0>DVD-ROM${window.kh1.fm ? "" : " / Normal"}</option>
-        <option value=1>Hard Drive${window.kh1.fm ? "" : " / Expert"}</option>
+        <option value=0>DVD-ROM${kh1.fm ? "" : " / Normal"}</option>
+        <option value=1>Hard Drive${kh1.fm ? "" : " / Expert"}</option>
     </select>`;
-    const difficulty = !window.kh1.fm ? "" : `
+    const difficulty = !kh1.fm ? "" : `
     <h3>Difficulty</h3>
     <select id="difficulty">
         <option value=0>Beginner</option>
@@ -49,7 +49,7 @@ export function create_config() {
             ${vibration}
         <h3>Sound</h3>
             ${sound}
-        <h3>Data Install${window.kh1.fm ? "" : " / Difficulty"}</h3>
+        <h3>Data Install${kh1.fm ? "" : " / Difficulty"}</h3>
             ${datainstall}
         ${difficulty}
     </div>`;
@@ -58,40 +58,40 @@ export function create_config() {
 
 function config_callbacks() {
     const autolock = document.getElementById("autolock");
-    autolock.value = window.kh1.autolock.value;
+    autolock.value = kh1.autolock.value;
     autolock.addEventListener("change", () => {
-        window.kh1.autolock.value = autolock.value;
+        kh1.autolock.value = autolock.value;
     });
     const targetlock = document.getElementById("targetlock");
-    targetlock.value = window.kh1.targetlock.value;
+    targetlock.value = kh1.targetlock.value;
     targetlock.addEventListener("change", () => {
-        window.kh1.targetlock.value = targetlock.value;
+        kh1.targetlock.value = targetlock.value;
     });
     const camera = document.getElementById("camera");
-    camera.value = window.kh1.camera.value;
+    camera.value = kh1.camera.value;
     camera.addEventListener("change", () => {
-        window.kh1.camera.value = camera.value;
+        kh1.camera.value = camera.value;
     });
     const vibration = document.getElementById("vibration");
-    vibration.value = window.kh1.vibration.value;
+    vibration.value = kh1.vibration.value;
     vibration.addEventListener("change", () => {
-        window.kh1.vibration.value = vibration.value;
+        kh1.vibration.value = vibration.value;
     });
     const sound = document.getElementById("sound");
-    sound.value = window.kh1.sound.value;
+    sound.value = kh1.sound.value;
     sound.addEventListener("change", () => {
-        window.kh1.sound.value = sound.value;
+        kh1.sound.value = sound.value;
     });
     const datainstall = document.getElementById("datainstall");
-    datainstall.value = window.kh1.datainstall.value;
+    datainstall.value = kh1.datainstall.value;
     datainstall.addEventListener("change", () => {
-        window.kh1.datainstall.value = datainstall.value;
+        kh1.datainstall.value = datainstall.value;
     });
-    if (window.kh1.fm) {
+    if (kh1.fm) {
         const difficulty = document.getElementById("difficulty");
-        difficulty.value = window.kh1.difficulty.value;
+        difficulty.value = kh1.difficulty.value;
         difficulty.addEventListener("change", () => {
-            window.kh1.difficulty.value = difficulty.value;
+            kh1.difficulty.value = difficulty.value;
         });
     }
 }

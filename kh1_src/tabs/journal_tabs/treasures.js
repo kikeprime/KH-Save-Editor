@@ -6,7 +6,7 @@ export function create_treasures() {
             <h3>World:</h3>
             <select id="kh1jtrtabs">
                 ${
-                    Object.entries(window.kh1.world_dict)
+                    Object.entries(kh1.world_dict)
                         .filter(([value, label]) => { return label != "Disney Castle"; })
                         .map(([value, label]) => `<option value="${label}">${label}</option>`)
                         .join("")
@@ -22,7 +22,7 @@ export function create_treasures() {
         <div id=treasures>
             <h3>Treasures Chests:</h3>
             ${
-                Object.entries(window.kh1.treasure_dicts[kh1jtrtabs.value])
+                Object.entries(kh1.treasure_dicts[kh1jtrtabs.value])
                     .map(([label, value]) => {
                         const idx = Math.floor(value / 16);
                         const bit = value % 16;
@@ -31,7 +31,7 @@ export function create_treasures() {
                             <input
                                 type="checkbox"
                                 value=${value}
-                                ${window.kh1.treasures[idx] & (1 << bit) ? "checked" : ""}
+                                ${kh1.treasures[idx] & (1 << bit) ? "checked" : ""}
                             >
                             ${label}
                         </label>`;
@@ -48,7 +48,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 0)}
-                            ${window.kh1.safe_postcard.value & (1 << 0) ? "checked" : ""}
+                            ${kh1.safe_postcard.value & (1 << 0) ? "checked" : ""}
                         >
                         1st District Safe
                     </label>
@@ -58,7 +58,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 5)}
-                            ${window.kh1.gizmo_postcards.value & (1 << 5) ? "checked" : ""}
+                            ${kh1.gizmo_postcards.value & (1 << 5) ? "checked" : ""}
                         >
                         Gizmo Shop 1
                     </label>
@@ -66,7 +66,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 6)}
-                            ${window.kh1.gizmo_postcards.value & (1 << 6) ? "checked" : ""}
+                            ${kh1.gizmo_postcards.value & (1 << 6) ? "checked" : ""}
                         >
                         Gizmo Shop 2
                     </label>
@@ -76,7 +76,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 3)}
-                            ${window.kh1.misc_postcards.value & (1 << 3) ? "checked" : ""}
+                            ${kh1.misc_postcards.value & (1 << 3) ? "checked" : ""}
                         >
                         Geppeto's House Shelf
                     </label>
@@ -84,7 +84,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 4)}
-                            ${window.kh1.misc_postcards.value & (1 << 4) ? "checked" : ""}
+                            ${kh1.misc_postcards.value & (1 << 4) ? "checked" : ""}
                         >
                         Item Workshop Poster
                     </label>
@@ -92,7 +92,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 5)}
-                            ${window.kh1.misc_postcards.value & (1 << 5) ? "checked" : ""}
+                            ${kh1.misc_postcards.value & (1 << 5) ? "checked" : ""}
                         >
                         1st District Balcony Barrel (vanilla JP only)
                     </label>
@@ -100,7 +100,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 6)}
-                            ${window.kh1.misc_postcards.value & (1 << 6) ? "checked" : ""}
+                            ${kh1.misc_postcards.value & (1 << 6) ? "checked" : ""}
                         >
                         3rd District Balcony
                     </label>
@@ -108,7 +108,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 7)}
-                            ${window.kh1.misc_postcards.value & (1 << 7) ? "checked" : ""}
+                            ${kh1.misc_postcards.value & (1 << 7) ? "checked" : ""}
                         >
                         Item Shop Fan
                     </label>
@@ -118,7 +118,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 0)}
-                            ${window.kh1.gizmo_switches.value & (1 << 0) ? "checked" : ""}
+                            ${kh1.gizmo_switches.value & (1 << 0) ? "checked" : ""}
                         >
                         Gizmo Shop switches are activated
                     </label>
@@ -126,7 +126,7 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${(1 << 1)}
-                            ${window.kh1.gizmo_switches.value & (1 << 1) ? "checked" : ""}
+                            ${kh1.gizmo_switches.value & (1 << 1) ? "checked" : ""}
                         >
                         Gizmo Shop Postcards are ready
                     </label>
@@ -137,7 +137,7 @@ export function create_treasures() {
                         <input
                             id="postcards_mailed"
                             type="number"
-                            value=${window.kh1.postcards_mailed.value}
+                            value=${kh1.postcards_mailed.value}
                             min=0
                             max=10
                             step=1
@@ -152,7 +152,7 @@ export function create_treasures() {
                 <div id=clams>
                     <h3>Atlantica Clams:</h3>
                     ${
-                        Object.entries(window.kh1.clam_dict)
+                        Object.entries(kh1.clam_dict)
                             .map(([label, value]) => {
                                 const idx = Math.floor(value / 16);
                                 const bit = value % 16;
@@ -161,7 +161,7 @@ export function create_treasures() {
                                     <input
                                         type="checkbox"
                                         value=${value}
-                                        ${window.kh1.clams[idx] & (1 << bit) ? "checked" : ""}
+                                        ${kh1.clams[idx] & (1 << bit) ? "checked" : ""}
                                     >
                                     ${label}
                                 </label>`;
@@ -179,13 +179,13 @@ export function create_treasures() {
                         <input
                             type="checkbox"
                             value=${0x11}
-                            ${window.kh1.bigben[1] & (1 << 1) ? "checked" : ""}
+                            ${kh1.bigben[1] & (1 << 1) ? "checked" : ""}
                         >
                         Ship: Hold Aero Chest
                     </label>
                     <h3>Big Ben Doors:</h3>
                     ${
-                        Object.entries(window.kh1.bigben_dict)
+                        Object.entries(kh1.bigben_dict)
                             .map(([label, value]) => {
                                 const idx = Math.floor(value / 16);
                                 const bit = value % 16;
@@ -194,7 +194,7 @@ export function create_treasures() {
                                     <input
                                         type="checkbox"
                                         value=${value}
-                                        ${window.kh1.bigben[idx] & (1 << bit) ? "checked" : ""}
+                                        ${kh1.bigben[idx] & (1 << bit) ? "checked" : ""}
                                     >
                                     ${label}
                                 </label>`;
@@ -222,9 +222,9 @@ function treasures_callbacks() {
         const idx = Math.floor(e.target.value / 16);
         const bit = e.target.value % 16;
         if (e.target.checked)
-            window.kh1.treasures[idx] |= (1 << bit);
+            kh1.treasures[idx] |= (1 << bit);
         else
-            window.kh1.treasures[idx] &= ~(1 << bit);
+            kh1.treasures[idx] &= ~(1 << bit);
     });
 }
 
@@ -232,36 +232,36 @@ function postcard_callbacks() {
     const safe_postcard = document.getElementById("safe_postcard");
     safe_postcard.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.safe_postcard.value |= e.target.value;
+            kh1.safe_postcard.value |= e.target.value;
         else
-            window.kh1.safe_postcard.value &= ~e.target.value;
+            kh1.safe_postcard.value &= ~e.target.value;
     });
     const gizmo_postcards = document.getElementById("gizmo_postcards");
     gizmo_postcards.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.gizmo_postcards.value |= e.target.value;
+            kh1.gizmo_postcards.value |= e.target.value;
         else
-            window.kh1.gizmo_postcards.value &= ~e.target.value;
+            kh1.gizmo_postcards.value &= ~e.target.value;
     });
     const misc_postcards = document.getElementById("misc_postcards");
     misc_postcards.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.misc_postcards.value |= e.target.value;
+            kh1.misc_postcards.value |= e.target.value;
         else
-            window.kh1.misc_postcards.value &= ~e.target.value;
+            kh1.misc_postcards.value &= ~e.target.value;
     });
     const gizmo_switches = document.getElementById("gizmo_switches");
     gizmo_switches.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.gizmo_switches.value |= e.target.value;
+            kh1.gizmo_switches.value |= e.target.value;
         else
-            window.kh1.gizmo_switches.value &= ~e.target.value;
+            kh1.gizmo_switches.value &= ~e.target.value;
     });
     const postcards_mailed = document.getElementById("postcards_mailed");
     postcards_mailed.addEventListener("change", () => {
         if (postcards_mailed.validity.valid)
-            window.kh1.postcards_mailed.value = postcards_mailed.value;
-        postcards_mailed.value = window.kh1.postcards_mailed.value;
+            kh1.postcards_mailed.value = postcards_mailed.value;
+        postcards_mailed.value = kh1.postcards_mailed.value;
     });
 }
 
@@ -271,9 +271,9 @@ function clams_callbacks() {
         const idx = Math.floor(e.target.value / 16);
         const bit = e.target.value % 16;
         if (e.target.checked)
-            window.kh1.clams[idx] |= (1 << bit);
+            kh1.clams[idx] |= (1 << bit);
         else
-            window.kh1.clams[idx] &= ~(1 << bit);
+            kh1.clams[idx] &= ~(1 << bit);
     });
 }
 
@@ -283,8 +283,8 @@ function bigben_callbacks() {
         const idx = Math.floor(e.target.value / 16);
         const bit = e.target.value % 16;
         if (e.target.checked)
-            window.kh1.bigben[idx] |= (1 << bit);
+            kh1.bigben[idx] |= (1 << bit);
         else
-            window.kh1.bigben[idx] &= ~(1 << bit);
+            kh1.bigben[idx] &= ~(1 << bit);
     });
 }

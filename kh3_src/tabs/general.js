@@ -28,7 +28,7 @@ export function create_general() {
             min=0
             max=${0xFFFFFFFF}
             step=1
-            value=${window.kh3.munny.value}
+            value=${kh3.munny.value}
         >
     </div>`;
     const exp = `
@@ -40,7 +40,7 @@ export function create_general() {
             min=0
             max=${0xFFFFFFFF}
             step=1
-            value=${window.kh3.exp.value}
+            value=${kh3.exp.value}
         >
     </div>`;
     const difficulty = `
@@ -49,10 +49,10 @@ export function create_general() {
         <option value=0>Beginner</option>
         <option value=1>Standard</option>
         <option value=2>Proud</option>
-        ${window.kh3.version > 0 ? "<option value=3>Critical</option>" : ""}
+        ${kh3.version > 0 ? "<option value=3>Critical</option>" : ""}
     </select>`;
     const decoder = new TextDecoder("utf-8");
-    const path = decoder.decode(new Uint8Array(window.kh3.map_path));
+    const path = decoder.decode(new Uint8Array(kh3.map_path));
     const map_path = `
     <div>
         <h4>Map Path:</h4>
@@ -63,7 +63,7 @@ export function create_general() {
             style="width: 500px"
         >
     </div>`;
-    const spawn = decoder.decode(new Uint8Array(window.kh3.map_spawn));
+    const spawn = decoder.decode(new Uint8Array(kh3.map_spawn));
     const map_spawn = `
     <div>
         <h4>Map Spawn:</h4>
@@ -74,7 +74,7 @@ export function create_general() {
             style="width: 500px"
         >
     </div>`;
-    const script = decoder.decode(new Uint8Array(window.kh3.player_script));
+    const script = decoder.decode(new Uint8Array(kh3.player_script));
     const player_script = `
     <div>
         <h4>Player Script:</h4>
@@ -85,7 +85,7 @@ export function create_general() {
             style="width: 500px"
         >
     </div>`;
-    const pawn = decoder.decode(new Uint8Array(window.kh3.player_pawn));
+    const pawn = decoder.decode(new Uint8Array(kh3.player_pawn));
     const player_pawn = `
     <div>
         <h4>Player Pawn:</h4>
@@ -118,7 +118,7 @@ export function create_general() {
 }
 
 function create_playtime() {
-    const playtime = window.kh3.get_playtime(window.kh3.playtime.value);
+    const playtime = kh3.get_playtime(kh3.playtime.value);
     return `
     <h3>Playtime:</h3>
     <div id="playtime" style="display: flex; gap: 20px">
@@ -159,14 +159,14 @@ function playtime_callbacks() {
             minutes.validity.valid &&
             seconds.validity.valid
         ) {
-            window.kh3.playtime.value = window.kh3.set_playtime(
+            kh3.playtime.value = kh3.set_playtime(
                 Number(hours.value),
                 Number(minutes.value),
                 Number(seconds.value),
                 Number(0),
             );
         }
-        const [h, m, s, f, cs] = window.kh3.get_playtime(window.kh3.playtime.value);
+        const [h, m, s, f, cs] = kh3.get_playtime(kh3.playtime.value);
         hours.value = h;
         minutes.value = m;
         seconds.value = s;
@@ -179,68 +179,68 @@ function playtime_callbacks() {
 function general_callbacks() {
     playtime_callbacks();
     const power = document.getElementById("power");
-    power.value = window.kh3.power.value;
+    power.value = kh3.power.value;
     power.addEventListener("change", () => {
-        window.kh3.power.value = power.value;
+        kh3.power.value = power.value;
     });
     const desire = document.getElementById("desire");
-    desire.value = window.kh3.desire.value;
+    desire.value = kh3.desire.value;
     desire.addEventListener("change", () => {
-        window.kh3.desire.value = desire.value;
+        kh3.desire.value = desire.value;
     });
     const munny = document.getElementById("munny");
     munny.addEventListener("change", () => {
         if (munny.validity.valid)
-            window.kh3.munny.value = munny.value;
-        munny.value = window.kh3.munny.value;
+            kh3.munny.value = munny.value;
+        munny.value = kh3.munny.value;
     });
     const exp = document.getElementById("exp");
     exp.addEventListener("change", () => {
         if (exp.validity.valid)
-            window.kh3.exp.value = exp.value;
-        exp.value = window.kh3.exp.value;
+            kh3.exp.value = exp.value;
+        exp.value = kh3.exp.value;
     });
     const difficulty = document.getElementById("difficulty");
-    difficulty.value = window.kh3.difficulty.value;
+    difficulty.value = kh3.difficulty.value;
     difficulty.addEventListener("change", () => {
-        window.kh3.difficulty.value = difficulty.value;
+        kh3.difficulty.value = difficulty.value;
     });
     const decoder = new TextDecoder("utf-8");
     const encoder = new TextEncoder("utf-8");
     const map_path = document.getElementById("map_path");
     map_path.addEventListener("change", () => {
-        window.kh3.map_path.fill(0);
+        kh3.map_path.fill(0);
         for (let i = 0; i < map_path.value.length; i++) {
-            window.kh3.map_path[i] = encoder.encode(map_path.value)[i];
+            kh3.map_path[i] = encoder.encode(map_path.value)[i];
         }
-        const path = decoder.decode(new Uint8Array(window.kh3.map_path));
+        const path = decoder.decode(new Uint8Array(kh3.map_path));
         map_path.value = path.slice(0, path.indexOf('\0'));
     });
     const map_spawn = document.getElementById("map_spawn");
     map_spawn.addEventListener("change", () => {
-        window.kh3.map_spawn.fill(0);
+        kh3.map_spawn.fill(0);
         for (let i = 0; i < map_spawn.value.length; i++) {
-            window.kh3.map_spawn[i] = encoder.encode(map_spawn.value)[i];
+            kh3.map_spawn[i] = encoder.encode(map_spawn.value)[i];
         }
-        const spawn = decoder.decode(new Uint8Array(window.kh3.map_spawn));
+        const spawn = decoder.decode(new Uint8Array(kh3.map_spawn));
         map_spawn.value = spawn.slice(0, spawn.indexOf('\0'));
     });
     const player_script = document.getElementById("player_script");
     player_script.addEventListener("change", () => {
-        window.kh3.player_script.fill(0);
+        kh3.player_script.fill(0);
         for (let i = 0; i < player_script.value.length; i++) {
-            window.kh3.player_script[i] = encoder.encode(player_script.value)[i];
+            kh3.player_script[i] = encoder.encode(player_script.value)[i];
         }
-        const script = decoder.decode(new Uint8Array(window.kh3.player_script));
+        const script = decoder.decode(new Uint8Array(kh3.player_script));
         player_script.value = script.slice(0, script.indexOf('\0'));
     });
     const player_pawn = document.getElementById("player_pawn");
     player_pawn.addEventListener("change", () => {
-        window.kh3.player_pawn.fill(0);
+        kh3.player_pawn.fill(0);
         for (let i = 0; i < player_pawn.value.length; i++) {
-            window.kh3.player_pawn[i] = encoder.encode(player_pawn.value)[i];
+            kh3.player_pawn[i] = encoder.encode(player_pawn.value)[i];
         }
-        const pawn = decoder.decode(new Uint8Array(window.kh3.player_pawn));
+        const pawn = decoder.decode(new Uint8Array(kh3.player_pawn));
         player_pawn.value = pawn.slice(0, pawn.indexOf('\0'));
     });
 }

@@ -62,51 +62,51 @@ export function create_general() {
 
 function general_callbacks() {
     const vibration = document.getElementById("vibration");
-    vibration.value = window.kh02.config.value & (1 << 0);
+    vibration.value = kh02.config.value & (1 << 0);
     vibration.addEventListener("change", () => {
         if (vibration.value != 0)
-            window.kh02.config.value |= (1 << 0);
+            kh02.config.value |= (1 << 0);
         else
-            window.kh02.config.value &= ~(1 << 0);
+            kh02.config.value &= ~(1 << 0);
     });
     const camera_vertical = document.getElementById("camera_vertical");
-    camera_vertical.value = window.kh02.config.value & (1 << 1);
+    camera_vertical.value = kh02.config.value & (1 << 1);
     camera_vertical.addEventListener("change", () => {
         if (camera_vertical.value != 0)
-            window.kh02.config.value |= (1 << 1);
+            kh02.config.value |= (1 << 1);
         else
-            window.kh02.config.value &= ~(1 << 1);
+            kh02.config.value &= ~(1 << 1);
     });
     const camera_horizontal = document.getElementById("camera_horizontal");
-    camera_horizontal.value = window.kh02.config.value & (1 << 2);
+    camera_horizontal.value = kh02.config.value & (1 << 2);
     camera_horizontal.addEventListener("change", () => {
         if (camera_horizontal.value != 0)
-            window.kh02.config.value |= (1 << 2);
+            kh02.config.value |= (1 << 2);
         else
-            window.kh02.config.value &= ~(1 << 2);
+            kh02.config.value &= ~(1 << 2);
     });
     const minimap = document.getElementById("minimap");
-    minimap.value = window.kh02.config.value & (1 << 3);
+    minimap.value = kh02.config.value & (1 << 3);
     minimap.addEventListener("change", () => {
         if (minimap.value != 0)
-            window.kh02.config.value |= (1 << 3);
+            kh02.config.value |= (1 << 3);
         else
-            window.kh02.config.value &= ~(1 << 3);
+            kh02.config.value &= ~(1 << 3);
     });
     const subtitles = document.getElementById("subtitles");
-    subtitles.value = window.kh02.config.value & (1 << 4);
+    subtitles.value = kh02.config.value & (1 << 4);
     subtitles.addEventListener("change", () => {
         if (subtitles.value != 0)
-            window.kh02.config.value |= (1 << 4);
+            kh02.config.value |= (1 << 4);
         else
-            window.kh02.config.value &= ~(1 << 4);
+            kh02.config.value &= ~(1 << 4);
     });
     const exp_gain = document.getElementById("exp_gain");
-    exp_gain.value = window.kh02.config.value & (1 << 6);
+    exp_gain.value = kh02.config.value & (1 << 6);
     exp_gain.addEventListener("change", () => {
         if (exp_gain.value != 0)
-            window.kh02.config.value |= (1 << 6);
+            kh02.config.value |= (1 << 6);
         else
-            window.kh02.config.value &= ~(1 << 6);
+            kh02.config.value &= ~(1 << 6);
     });
 }

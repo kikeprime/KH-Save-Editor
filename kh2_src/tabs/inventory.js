@@ -6,7 +6,7 @@ export function create_inventory() {
             <h3>Category:</h3>
             <select id="kh2invtabs">
                 ${
-                    Object.keys(window.kh2.stock_dict)
+                    Object.keys(kh2.stock_dict)
                     .map((k) => `<option value="${k}">${k}</option>`)
                     .join("")
                 }
@@ -24,8 +24,8 @@ export function create_inventory() {
 
 function __create_inventory(tab) {
     const kh2invdiv = document.getElementById("kh2invdiv");
-    const items = window.kh2.stock_dict[tab]
-        .filter((label) => window.kh2.inventory_dict[label] < window.kh2.inventory.length);
+    const items = kh2.stock_dict[tab]
+        .filter((label) => kh2.inventory_dict[label] < kh2.inventory.length);
     const inventory = items
         .map((label) => `
         <label style="display: flex; gap: 10px; align-items: center">
@@ -35,8 +35,8 @@ function __create_inventory(tab) {
                 min=0
                 max=99
                 step=1
-                value=${window.kh2.inventory[window.kh2.inventory_dict[label]]}
-                name=${window.kh2.inventory_dict[label]}
+                value=${kh2.inventory[kh2.inventory_dict[label]]}
+                name=${kh2.inventory_dict[label]}
             >
         </label>`)
         .join("");
@@ -52,7 +52,7 @@ function inventory_callbacks() {
     const inventory = document.getElementById("inventory");
     inventory.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh2.inventory[e.target.name] = e.target.value;
-        e.target.value = window.kh2.inventory[e.target.name];
+            kh2.inventory[e.target.name] = e.target.value;
+        e.target.value = kh2.inventory[e.target.name];
     });
 }

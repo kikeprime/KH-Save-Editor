@@ -1,6 +1,6 @@
 export function create_characters() {
     const kh2div = document.getElementById("kh2div");
-    const char_options = Object.entries(window.kh2.character_dict)
+    const char_options = Object.entries(kh2.character_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     kh2div.innerHTML = `
@@ -56,7 +56,7 @@ function create_character(id, tab) {
 
 function create_stats(id) {
     const kh2chardiv = document.getElementById("kh2chardiv");
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const level = `
     <div>
         <h3>Level:</h3>
@@ -189,7 +189,7 @@ function create_stats(id) {
 }
 
 function stats_callbacks(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const level = document.getElementById("level");
     level.addEventListener("change", () => {
         if (level.validity.valid)
@@ -247,18 +247,18 @@ function stats_callbacks(id) {
 }
 
 function create_equipment(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const kh2chardiv = document.getElementById("kh2chardiv");
-    const weapon_options = window.kh2.weapon_dict[c.name]
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const weapon_options = kh2.weapon_dict[c.name]
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
-    const armor_options = window.kh2.armor_list
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const armor_options = kh2.armor_list
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
-    const accessory_options = window.kh2.accessory_list
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const accessory_options = kh2.accessory_list
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
-    const item_options = Object.entries(window.kh2.item_dict)
+    const item_options = Object.entries(kh2.item_dict)
         .filter(([label, value]) => value < 0x08)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
@@ -338,26 +338,28 @@ function create_equipment(id) {
         ${item}
     </div>`;
     kh2chardiv.innerHTML = `
-    ${weapon}
-    <div style="display: flex; gap: 20px">
-        <div>
-            ${armorslots}
-            ${armors}
-        </div>
-        <div>
-            ${accessoryslots}
-            ${accessories}
-        </div>
-        <div>
-            ${itemslots}
-            ${items}
+    <div>
+        ${weapon}
+        <div style="display: flex; gap: 20px">
+            <div>
+                ${armorslots}
+                ${armors}
+            </div>
+            <div>
+                ${accessoryslots}
+                ${accessories}
+            </div>
+            <div>
+                ${itemslots}
+                ${items}
+            </div>
         </div>
     </div>`;
     equipment_callbacks(id);
 }
 
 function equipment_callbacks(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const weapon = document.getElementById("weapon");
     weapon.value = c.weapon.value;
     weapon.addEventListener("change", () => {
@@ -405,10 +407,10 @@ function equipment_callbacks(id) {
 }
 
 function create_abilities(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const kh2chardiv = document.getElementById("kh2chardiv");
-    const ability_options = window.kh2.ability_list
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const ability_options = kh2.ability_list
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
     let abilities = "";
     for (let i = 0; i < c.abilities.length - 2; i++) {
@@ -430,7 +432,7 @@ function create_abilities(id) {
 }
 
 function ability_callbacks(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const abilities = document.getElementById("abilities");
     abilities.querySelectorAll("select").forEach(select => {
         select.value = c.abilities[select.name] & ~(1 << 15);
@@ -452,9 +454,9 @@ function ability_callbacks(id) {
 }
 
 function create_customize(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const kh2chardiv = document.getElementById("kh2chardiv");
-    const item_options = Object.entries(window.kh2.item_dict)
+    const item_options = Object.entries(kh2.item_dict)
         .filter(([label, value]) => value < 0x08)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
@@ -496,9 +498,9 @@ function create_customize(id) {
         <h3>Ability Styles:</h3>
         ${abilitystyle}
     </div>`;
-    const shortcut_options = window.kh2.shortcut_list
-        .filter((label) => window.kh2.fm || label != "Limit Form")
-        .map((label) => `<option value=${window.kh2.command_dict[label]}>${label}</option>`)
+    const shortcut_options = kh2.shortcut_list
+        .filter((label) => kh2.fm || label != "Limit Form")
+        .map((label) => `<option value=${kh2.command_dict[label]}>${label}</option>`)
         .join("\n");
     const shortcuts = `
     <h3 style="margin-bottom: 0px">Shortcuts:</h3>
@@ -568,8 +570,8 @@ function create_customize(id) {
         </div>`;
     }
     shortcut_sets += "</div>";
-    const limit_form_shortcut_options = window.kh2.limit_form_shortcut_list
-        .map((label) => `<option value=${window.kh2.command_dict[label]}>${label}</option>`)
+    const limit_form_shortcut_options = kh2.limit_form_shortcut_list
+        .map((label) => `<option value=${kh2.command_dict[label]}>${label}</option>`)
         .join("\n");
     const limit_form_shortcuts = `
     <h3 style="margin-bottom: 0px">Limit Form Limit Shortcuts (ReFined):</h3>
@@ -609,8 +611,8 @@ function create_customize(id) {
             </div>
         </div>
         ${id == 0 ? shortcuts : ""}
-        ${id == 0 && window.kh2.fm ? shortcut_sets : ""}
-        ${id == 0 && window.kh2.fm ? limit_form_shortcuts : ""}
+        ${id == 0 && kh2.fm ? shortcut_sets : ""}
+        ${id == 0 && kh2.fm ? limit_form_shortcuts : ""}
     </div>`;
     customize_callbacks(id);
     if (id == 0)
@@ -618,7 +620,7 @@ function create_customize(id) {
 }
 
 function customize_callbacks(id) {
-    const c = window.kh2.characters[id];
+    const c = kh2.characters[id];
     const autoreload = document.getElementById("autoreload");
     autoreload.querySelectorAll("select").forEach(select => {
         select.value = c.autoreload[select.name]; 
@@ -643,30 +645,30 @@ function customize_callbacks(id) {
 function customize_sora_callbacks() {
     const shortcuts = document.getElementById("shortcuts");
     shortcuts.querySelectorAll("select").forEach(select => {
-        select.value = window.kh2.shortcuts[select.name]; 
+        select.value = kh2.shortcuts[select.name]; 
     });
     shortcuts.addEventListener("change", (e) => {
-        window.kh2.shortcuts[e.target.name] = e.target.value
+        kh2.shortcuts[e.target.name] = e.target.value
     });
-    if (window.kh2.fm) {
+    if (kh2.fm) {
         const limit_form_shortcuts = document.getElementById("limit_form_shortcuts");
         limit_form_shortcuts.querySelectorAll("select").forEach(select => {
-            select.value = window.kh2.limit_form_shortcuts_refined[select.name]; 
+            select.value = kh2.limit_form_shortcuts_refined[select.name]; 
         });
         limit_form_shortcuts.addEventListener("change", (e) => {
-            window.kh2.limit_form_shortcuts_refined[e.target.name] = e.target.value
+            kh2.limit_form_shortcuts_refined[e.target.name] = e.target.value
         });
         const shortcut_set = document.getElementById("shortcut_set");
-        shortcut_set.value = window.kh2.shortcut_set_refined.value; 
+        shortcut_set.value = kh2.shortcut_set_refined.value; 
         shortcut_set.addEventListener("change", () => {
-            window.kh2.shortcut_set_refined.value = shortcut_set.value
+            kh2.shortcut_set_refined.value = shortcut_set.value
         });
         const shortcut_sets = document.getElementById("shortcut_sets");
         shortcut_sets.querySelectorAll("select").forEach(select => {
-            select.value = window.kh2.shortcut_sets_refined[select.name]; 
+            select.value = kh2.shortcut_sets_refined[select.name]; 
         });
         shortcut_sets.addEventListener("change", (e) => {
-            window.kh2.shortcut_sets_refined[e.target.name] = e.target.value
+            kh2.shortcut_sets_refined[e.target.name] = e.target.value
         });
     }
 }

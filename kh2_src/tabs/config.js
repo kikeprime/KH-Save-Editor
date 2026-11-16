@@ -6,7 +6,7 @@ export function create_config() {
         <option value=0>Beginner</option>
         <option value=1>Standard</option>
         <option value=2>Proud</option>
-        ${window.kh2.fm ? "<option value=3>Critical</option>" : ""}
+        ${kh2.fm ? "<option value=3>Critical</option>" : ""}
     </select>`;
     kh2div.innerHTML = `
     <div>
@@ -17,8 +17,8 @@ export function create_config() {
 
 function config_callbacks() {
     const difficulty = document.getElementById("difficulty");
-    difficulty.value = window.kh2.difficulty.value;
+    difficulty.value = kh2.difficulty.value;
     difficulty.addEventListener("change", () => {
-        window.kh2.difficulty.value = difficulty.value;
+        kh2.difficulty.value = difficulty.value;
     });
 }

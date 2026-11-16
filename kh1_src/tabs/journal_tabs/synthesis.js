@@ -1,7 +1,7 @@
 export function create_synthesis() {
     const kh1jdiv = document.getElementById("kh1jdiv");
     let synthesis = `<div id="synthesis">`;
-    Object.entries(window.kh1.synth_dict).forEach(([label, value]) => {
+    Object.entries(kh1.synth_dict).forEach(([label, value]) => {
         const idx = Math.floor(value / 16);
         const bit = value % 8;
         synthesis += `
@@ -10,7 +10,7 @@ export function create_synthesis() {
                 type="checkbox"
                 name=${idx}
                 value=${1 << bit}
-                ${window.kh1.synth_flags[idx] & (1 << bit) ? "checked" : ""}
+                ${kh1.synth_flags[idx] & (1 << bit) ? "checked" : ""}
             >
             ${label}
         </label>`;
@@ -28,8 +28,8 @@ function synthesis_callbacks() {
     const synthesis = document.getElementById("synthesis");
     synthesis.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.synth_flags[e.target.name] |= e.target.value;
+            kh1.synth_flags[e.target.name] |= e.target.value;
         else
-            window.kh1.synth_flags[e.target.name] &= ~e.target.value;
+            kh1.synth_flags[e.target.name] &= ~e.target.value;
     });
 }

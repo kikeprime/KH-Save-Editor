@@ -6,7 +6,7 @@ export function create_worlds() {
             <h3>World:</h3>
             <select id="kh2wtabs">
                 ${
-                    Object.keys(window.kh2.world_dict)
+                    Object.keys(kh2.world_dict)
                         .map((label) => `<option value="${label}">${label}</option>`)
                         .join("")
                 }
@@ -26,7 +26,7 @@ export function create_worlds() {
     const kh2wstabs = document.getElementById("kh2wstabs");
     const kh2wtimediv = document.getElementById("kh2wtimediv");
     function tab_sel() {
-        kh2wtimediv.innerHTML = create_playtime(window.kh2.world_dict[kh2wtabs.value] + 2);
+        kh2wtimediv.innerHTML = create_playtime(kh2.world_dict[kh2wtabs.value] + 2);
         playtime_callbacks();
         switch (kh2wstabs.value) {
             case "Progress Flags": {
@@ -51,13 +51,13 @@ function create_progress_flags(w) {
     <div id="progress">
         <h3>Progress Flags:</h3>
         ${
-            Object.entries(window.kh2.progress_dict[w])
+            Object.entries(kh2.progress_dict[w])
                 .map(([label, value]) => `
                 <label style="display: flex; align-items: center">
                     <input
                         type="checkbox"
                         value=${value}
-                        ${window.kh2.progress[w][Math.floor(value / 16)] & (1 << value % 16) ? "checked" : ""}
+                        ${kh2.progress[w][Math.floor(value / 16)] & (1 << value % 16) ? "checked" : ""}
                     >
                     ${label}
                 </label>`)
@@ -71,17 +71,17 @@ function progress_flags_callbacks(w) {
     const progress = document.getElementById("progress");
     progress.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh2.progress[w][Math.floor(e.target.value / 16)] |= (1 << e.target.value % 16);
+            kh2.progress[w][Math.floor(e.target.value / 16)] |= (1 << e.target.value % 16);
         else
-            window.kh2.progress[w][Math.floor(e.target.value / 16)] &= ~(1 << e.target.value % 16);
+            kh2.progress[w][Math.floor(e.target.value / 16)] &= ~(1 << e.target.value % 16);
     });
 }
 
 function create_placescripts(w) {
     const kh2wdiv = document.getElementById("kh2wdiv");
-    if (window.kh2.fm) {
+    if (kh2.fm) {
         let tbody = "";
-        for (let i = 0; i < window.kh2.placescripts[w].length; i++) {
+        for (let i = 0; i < kh2.placescripts[w].length; i++) {
             tbody += `
             <tr>
                 <td>
@@ -101,7 +101,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].map.value}
+                        value=${kh2.placescripts[w][i].map.value}
                     >
                 </td>
                 <td>
@@ -111,7 +111,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].map2.value}
+                        value=${kh2.placescripts[w][i].map2.value}
                     >
                 </td>
                 <td>
@@ -121,7 +121,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].battle.value}
+                        value=${kh2.placescripts[w][i].battle.value}
                     >
                 </td>
                 <td>
@@ -131,7 +131,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].battle2.value}
+                        value=${kh2.placescripts[w][i].battle2.value}
                     >
                 </td>
                 <td>
@@ -141,7 +141,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].event.value}
+                        value=${kh2.placescripts[w][i].event.value}
                     >
                 </td>
                 <td>
@@ -151,7 +151,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].event2.value}
+                        value=${kh2.placescripts[w][i].event2.value}
                     >
                 </td>
             </tr>`;
@@ -177,7 +177,7 @@ function create_placescripts(w) {
     }
     else {
         let tbody = "";
-        for (let i = 0; i < window.kh2.placescripts[w].length; i++) {
+        for (let i = 0; i < kh2.placescripts[w].length; i++) {
             tbody += `
             <tr>
                 <td>
@@ -197,7 +197,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].map.value}
+                        value=${kh2.placescripts[w][i].map.value}
                     >
                 </td>
                 <td>
@@ -207,7 +207,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].battle.value}
+                        value=${kh2.placescripts[w][i].battle.value}
                     >
                 </td>
                 <td>
@@ -217,7 +217,7 @@ function create_placescripts(w) {
                         min=0
                         max=255
                         step=1
-                        value=${window.kh2.placescripts[w][i].event.value}
+                        value=${kh2.placescripts[w][i].event.value}
                     >
                 </td>
             </tr>`;
@@ -247,14 +247,14 @@ function placescripts_callbacks(w) {
         .forEach(([i, row]) => {
             row.addEventListener("change", (e) => {
                 if (e.target.validity.valid)
-                    window.kh2.placescripts[w][i][e.target.name].value = e.target.value;
-                e.target.value = window.kh2.placescripts[w][i][e.target.name].value;
+                    kh2.placescripts[w][i][e.target.name].value = e.target.value;
+                e.target.value = kh2.placescripts[w][i][e.target.name].value;
             })
         });
 }
 
 function create_playtime(idx) {
-    const playtime = window.kh2.get_playtime(window.kh2.playtimes[idx]);
+    const playtime = kh2.get_playtime(kh2.playtimes[idx]);
     return `
     <h3>Playtime:</h3>
     <div id="playtime" style="display: flex; gap: 20px">
@@ -316,14 +316,14 @@ function playtime_callbacks() {
             seconds.validity.valid &&
             fraction.validity.valid
         ) {
-            window.kh2.playtimes[hours.name] = window.kh2.set_playtime(
+            kh2.playtimes[hours.name] = kh2.set_playtime(
                 Number(hours.value),
                 Number(minutes.value),
                 Number(seconds.value),
                 Number(fraction.value),
             );
         }
-        const [h, m, s, f, cs] = window.kh2.get_playtime(window.kh2.playtimes[hours.name]);
+        const [h, m, s, f, cs] = kh2.get_playtime(kh2.playtimes[hours.name]);
         hours.value = h;
         minutes.value = m;
         seconds.value = s;

@@ -31,7 +31,7 @@ export default class KH2 {
         this.checksum = new dt.U32(0x08, this.data);
         this.world = new dt.U8(0x0C, this.data);
         this.room = new dt.U8(0x0D, this.data);
-        this.flag = new dt.U8(0x0E, this.data);
+        this.door = new dt.U8(0x0E, this.data);
         if (this.version == 0)
             this.parse_data_vanilla_jp()
         else if (this.version == 1)

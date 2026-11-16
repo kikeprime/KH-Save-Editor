@@ -36,7 +36,7 @@ export function create_journal_characters() {
 function create_journal_chars_1() {
     const kh1jchardiv = document.getElementById("kh1jchardiv");
     let journal_chars_1 = `<div id="journal_chars_1">`;
-    Object.entries(window.kh1.journal_chars_1_dict).forEach(([label, value]) => {
+    Object.entries(kh1.journal_chars_1_dict).forEach(([label, value]) => {
         if (typeof value == "number") {
             const idx = Math.floor(value / 16);
             const bit = value % 16;
@@ -45,7 +45,7 @@ function create_journal_chars_1() {
                 <input
                     type="checkbox"
                     value=${value}
-                    ${window.kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
+                    ${kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
                 >
                 ${label}
             </label>`;
@@ -71,7 +71,7 @@ function create_journal_chars_1() {
                         type="radio"
                         name=${label}
                         value=${v}
-                        ${window.kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
+                        ${kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
                     >
                     ${k}
                 </label>`;
@@ -93,18 +93,18 @@ function journal_chars_1_callbacks() {
             const idx = Math.floor(e.target.value / 16);
             const bit = e.target.value % 16;
             if (e.target.checked)
-                window.kh1.journal_chars[idx] |= (1 << bit);
+                kh1.journal_chars[idx] |= (1 << bit);
             else
-                window.kh1.journal_chars[idx] &= ~(1 << bit);
+                kh1.journal_chars[idx] &= ~(1 << bit);
         }
         else {
-            Object.entries(window.kh1.journal_chars_1_dict[e.target.name]).forEach(([label, value]) => {
+            Object.entries(kh1.journal_chars_1_dict[e.target.name]).forEach(([label, value]) => {
                 const idx = Math.floor(value / 16);
                 const bit = value % 16;
                 if (e.target.value == value)
-                    window.kh1.journal_chars[idx] |= (1 << bit);
+                    kh1.journal_chars[idx] |= (1 << bit);
                 else
-                    window.kh1.journal_chars[idx] &= ~(1 << bit);
+                    kh1.journal_chars[idx] &= ~(1 << bit);
             });
         }
     });
@@ -113,7 +113,7 @@ function journal_chars_1_callbacks() {
 function create_journal_chars_2() {
     const kh1jchardiv = document.getElementById("kh1jchardiv");
     let journal_chars_2 = `<div id="journal_chars_2">`;
-    Object.entries(window.kh1.journal_chars_2_dict).forEach(([label, value]) => {
+    Object.entries(kh1.journal_chars_2_dict).forEach(([label, value]) => {
         if (typeof value == "number") {
             const idx = Math.floor(value / 16);
             const bit = value % 16;
@@ -122,7 +122,7 @@ function create_journal_chars_2() {
                 <input
                     type="checkbox"
                     value=${value}
-                    ${window.kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
+                    ${kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
                 >
                 ${label}
             </label>`;
@@ -148,7 +148,7 @@ function create_journal_chars_2() {
                         type="radio"
                         name=${label}
                         value=${v}
-                        ${window.kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
+                        ${kh1.journal_chars[idx] & (1 << bit) ? "checked" : ""}
                     >
                     ${k}
                 </label>`;
@@ -170,18 +170,18 @@ function journal_chars_2_callbacks() {
             const idx = Math.floor(e.target.value / 16);
             const bit = e.target.value % 16;
             if (e.target.checked)
-                window.kh1.journal_chars[idx] |= (1 << bit);
+                kh1.journal_chars[idx] |= (1 << bit);
             else
-                window.kh1.journal_chars[idx] &= ~(1 << bit);
+                kh1.journal_chars[idx] &= ~(1 << bit);
         }
         else {
-            Object.entries(window.kh1.journal_chars_2_dict[e.target.name]).forEach(([label, value]) => {
+            Object.entries(kh1.journal_chars_2_dict[e.target.name]).forEach(([label, value]) => {
                 const idx = Math.floor(value / 16);
                 const bit = value % 16;
                 if (e.target.value == value)
-                    window.kh1.journal_chars[idx] |= (1 << bit);
+                    kh1.journal_chars[idx] |= (1 << bit);
                 else
-                    window.kh1.journal_chars[idx] &= ~(1 << bit);
+                    kh1.journal_chars[idx] &= ~(1 << bit);
             });
         }
     });
@@ -189,7 +189,7 @@ function journal_chars_2_callbacks() {
 
 function create_heartless() {
     const kh1jchardiv = document.getElementById("kh1jchardiv");
-    const heartless_dict = window.kh1.fm ? window.kh1.heartless_fm_dict : window.kh1.heartless_dict;
+    const heartless_dict = kh1.fm ? kh1.heartless_fm_dict : kh1.heartless_dict;
     const heartless = `
     <div id="heartless">
         ${
@@ -203,7 +203,7 @@ function create_heartless() {
                         min=0
                         max=9999
                         step=1
-                        value=${window.kh1.heartless[value]}
+                        value=${kh1.heartless[value]}
                     >
                 </label>`)
                 .join("")
@@ -212,13 +212,13 @@ function create_heartless() {
     const bosses = `
     <div id="bosses">
         ${
-            Object.entries(window.kh1.journal_boss_dict)
+            Object.entries(kh1.journal_boss_dict)
                 .map(([label, value]) => `
                 <label style="display: flex; align-items: center">
                     <input
                         type="checkbox"
                         value=${value}
-                        ${window.kh1.journal_chars[Math.floor(value / 16)] & (1 << value % 16) ? "checked" : ""}
+                        ${kh1.journal_chars[Math.floor(value / 16)] & (1 << value % 16) ? "checked" : ""}
                     >
                     ${label}
                 </label>`)
@@ -239,16 +239,16 @@ function heartless_callbacks() {
     const heartless = document.getElementById("heartless");
     heartless.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.heartless[e.target.name] = e.target.value;
-        e.target.value = window.kh1.heartless[e.target.name];
+            kh1.heartless[e.target.name] = e.target.value;
+        e.target.value = kh1.heartless[e.target.name];
     });
     const bosses = document.getElementById("bosses");
     bosses.addEventListener("change", (e) => {
         const idx = Math.floor(e.target.value / 16);
         const bit = e.target.value % 16;
         if (e.target.checked)
-            window.kh1.journal_chars[idx] |= (1 << bit);
+            kh1.journal_chars[idx] |= (1 << bit);
         else
-            window.kh1.journal_chars[idx] &= ~(1 << bit);
+            kh1.journal_chars[idx] &= ~(1 << bit);
     });
 }

@@ -9,7 +9,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.heartless_killed.value}
+            value=${kh1.heartless_killed.value}
         >
     </label>`;
     const deaths = `
@@ -21,7 +21,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.deaths.value}
+            value=${kh1.deaths.value}
         >
     </label>`;
     const deflected = `
@@ -33,7 +33,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.deflected.value}
+            value=${kh1.deflected.value}
         >
     </label>`;
     const hits = `
@@ -45,7 +45,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.hits.value}
+            value=${kh1.hits.value}
         >
     </label>`;
     const item_usage = `
@@ -57,7 +57,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.item_usage.value}
+            value=${kh1.item_usage.value}
         >
     </label>`;
     const friend_ko = `
@@ -69,7 +69,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.friend_ko.value}
+            value=${kh1.friend_ko.value}
         >
     </label>`;
     const cure_on_friends = `
@@ -81,7 +81,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.cure_on_friends.value}
+            value=${kh1.cure_on_friends.value}
         >
     </label>`;
     const taken_damage = `
@@ -93,7 +93,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.taken_damage.value}
+            value=${kh1.taken_damage.value}
         >
     </label>`;
     const weapon_usage = `
@@ -105,7 +105,7 @@ export function create_battle_record() {
             min=0
             max=9999
             step=1
-            value=${window.kh1.weapon_usage.value}
+            value=${kh1.weapon_usage.value}
         >
     </label>`;
     kh1jdiv.innerHTML = `
@@ -128,55 +128,55 @@ function battle_record_callbacks() {
     const heartless_killed = document.getElementById("heartless_killed");
     heartless_killed.addEventListener("change", () => {
         if (heartless_killed.validity.valid)
-            window.kh1.heartless_killed.value = heartless_killed.value;
-        heartless_killed.value = window.kh1.heartless_killed.value;
+            kh1.heartless_killed.value = heartless_killed.value;
+        heartless_killed.value = kh1.heartless_killed.value;
     });
     const deaths = document.getElementById("deaths");
     deaths.addEventListener("change", () => {
         if (deaths.validity.valid)
-            window.kh1.deaths.value = deaths.value;
-        deaths.value = window.kh1.deaths.value;
+            kh1.deaths.value = deaths.value;
+        deaths.value = kh1.deaths.value;
     });
     const deflected = document.getElementById("deflected");
     deflected.addEventListener("change", () => {
         if (deflected.validity.valid)
-            window.kh1.deflected.value = deflected.value;
-        deflected.value = window.kh1.deflected.value;
+            kh1.deflected.value = deflected.value;
+        deflected.value = kh1.deflected.value;
     });
     const hits = document.getElementById("hits");
     hits.addEventListener("change", () => {
         if (hits.validity.valid)
-            window.kh1.hits.value = hits.value;
-        hits.value = window.kh1.hits.value;
+            kh1.hits.value = hits.value;
+        hits.value = kh1.hits.value;
     });
     const item_usage = document.getElementById("item_usage");
     item_usage.addEventListener("change", () => {
         if (item_usage.validity.valid)
-            window.kh1.item_usage.value = item_usage.value;
-        item_usage.value = window.kh1.item_usage.value;
+            kh1.item_usage.value = item_usage.value;
+        item_usage.value = kh1.item_usage.value;
     });
     const friend_ko = document.getElementById("friend_ko");
     friend_ko.addEventListener("change", () => {
         if (friend_ko.validity.valid)
-            window.kh1.friend_ko.value = friend_ko.value;
-        friend_ko.value = window.kh1.friend_ko.value;
+            kh1.friend_ko.value = friend_ko.value;
+        friend_ko.value = kh1.friend_ko.value;
     });
     const cure_on_friends = document.getElementById("cure_on_friends");
     cure_on_friends.addEventListener("change", () => {
         if (cure_on_friends.validity.valid)
-            window.kh1.cure_on_friends.value = cure_on_friends.value;
-        cure_on_friends.value = window.kh1.cure_on_friends.value;
+            kh1.cure_on_friends.value = cure_on_friends.value;
+        cure_on_friends.value = kh1.cure_on_friends.value;
     });
     const taken_damage = document.getElementById("taken_damage");
     taken_damage.addEventListener("change", () => {
         if (taken_damage.validity.valid)
-            window.kh1.taken_damage.value = taken_damage.value;
-        taken_damage.value = window.kh1.taken_damage.value;
+            kh1.taken_damage.value = taken_damage.value;
+        taken_damage.value = kh1.taken_damage.value;
     });
     const weapon_usage = document.getElementById("weapon_usage");
     weapon_usage.addEventListener("change", () => {
         if (weapon_usage.validity.valid)
-            window.kh1.weapon_usage.value = weapon_usage.value;
-        weapon_usage.value = window.kh1.weapon_usage.value;
+            kh1.weapon_usage.value = weapon_usage.value;
+        weapon_usage.value = kh1.weapon_usage.value;
     });
 }

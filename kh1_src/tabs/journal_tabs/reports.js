@@ -10,7 +10,7 @@ export function create_reports() {
                 type="checkbox"
                 name=${idx}
                 value=${1 << (7 - bit)}
-                ${window.kh1.reports[idx] & (1 << (7 - bit)) ? "checked" : ""}
+                ${kh1.reports[idx] & (1 << (7 - bit)) ? "checked" : ""}
             >
             ${"Ansem's Report " + String(i + 1)}
         </label>`;
@@ -27,8 +27,8 @@ function reports_callbacks() {
     const reports = document.getElementById("reports");
     reports.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.reports[e.target.name] |= e.target.value;
+            kh1.reports[e.target.name] |= e.target.value;
         else
-            window.kh1.reports[e.target.name] &= ~e.target.value;
+            kh1.reports[e.target.name] &= ~e.target.value;
     });
 }

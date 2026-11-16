@@ -1,8 +1,8 @@
 export function create_minigames() {
     const kh2jdiv = document.getElementById("kh2jdiv");
-    const minigame_list = window.kh2.minigame_list
-        .filter((name, i) => i < window.kh2.minigames.length);
-    const minigame_list_dict = Object.entries(window.kh2.minigame_list_dict)
+    const minigame_list = kh2.minigame_list
+        .filter((name, i) => i < kh2.minigames.length);
+    const minigame_list_dict = Object.entries(kh2.minigame_list_dict)
         .filter(([label, value]) => minigame_list.includes(value[0]));
     const minigames = `
     <div id="minigames" style="-webkit-text-size-adjust: 100%; text-size-adjust: 100%;">
@@ -29,9 +29,9 @@ export function create_minigames() {
 }
 
 function create_minigame(mg) {
-    const idx = window.kh2.minigame_list.indexOf(mg);
+    const idx = kh2.minigame_list.indexOf(mg);
     let score = "";
-    if (window.kh2.minigame_type_dict[window.kh2.minigames[idx].type.value] != "Time") {
+    if (kh2.minigame_type_dict[kh2.minigames[idx].type.value] != "Time") {
         score = `
         <input
             type="number"
@@ -39,11 +39,11 @@ function create_minigame(mg) {
             min=0
             max=999999
             step=1
-            value=${window.kh2.minigames[idx].score.value}
+            value=${kh2.minigames[idx].score.value}
         >`;
     }
     else {
-        const time = window.kh2.get_playtime(window.kh2.minigames[idx].score.value);
+        const time = kh2.get_playtime(kh2.minigames[idx].score.value);
         score = `
         <div name=${idx} style="display: flex; gap: 20px">
             <input
@@ -84,7 +84,7 @@ function create_minigame(mg) {
     const type_dd = `
     <select name=${idx}>
         ${
-            Object.entries(window.kh2.minigame_type_dict)
+            Object.entries(kh2.minigame_type_dict)
                 .map(([value, label]) => `<option value=${value}>${label}</option>`)
                 .join("")
         }
@@ -102,17 +102,17 @@ function create_minigame(mg) {
 function minigames_callbacks(minigame_list) {
     const minigames = document.getElementById("minigames");
     minigames.querySelectorAll("select").forEach(select => {
-        select.value = window.kh2.minigames[select.name].type.value;
+        select.value = kh2.minigames[select.name].type.value;
         select.addEventListener("change", () => {
-            window.kh2.minigames[select.name].type.value = select.value;
+            kh2.minigames[select.name].type.value = select.value;
             create_minigames();
         });
     });
     minigame_list.forEach((mg) => {
-        const idx = window.kh2.minigame_list.indexOf(mg);
+        const idx = kh2.minigame_list.indexOf(mg);
         const minigame = document.getElementById(mg);
         minigame.addEventListener("change", (e) => {
-            if (window.kh2.minigame_type_dict[window.kh2.minigames[idx].type.value] == "Time") {
+            if (kh2.minigame_type_dict[kh2.minigames[idx].type.value] == "Time") {
                 const inputs = minigame.querySelectorAll(`input[type="number"]:not([disabled])`);
                 const values = [0];
                 inputs.forEach(input => {
@@ -120,14 +120,14 @@ function minigames_callbacks(minigame_list) {
                         values.push(Number(input.value));
                 });
                 if (values.length == 4) {
-                    window.kh2.minigames[idx].score.value = window.kh2.set_playtime(...values);
+                    kh2.minigames[idx].score.value = kh2.set_playtime(...values);
                 }
                 create_minigames();
             }
             else if (e.target.type == "number") {
                 if (e.target.validity.valid)
-                    window.kh2.minigames[e.target.name].score.value = e.target.value;
-                e.target.value = window.kh2.minigames[e.target.name].score.value;
+                    kh2.minigames[e.target.name].score.value = e.target.value;
+                e.target.value = kh2.minigames[e.target.name].score.value;
              }
         });
     });

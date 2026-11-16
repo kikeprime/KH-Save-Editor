@@ -1,6 +1,6 @@
 export function create_forms() {
     const kh2div = document.getElementById("kh2div");
-    const form_options = Object.entries(window.kh2.fm ? window.kh2.drive_form_fm_dict : window.kh2.drive_form_dict)
+    const form_options = Object.entries(kh2.fm ? kh2.drive_form_fm_dict : kh2.drive_form_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     kh2div.innerHTML = `
@@ -46,7 +46,7 @@ function create_form(id, tab) {
 
 function create_stats(id) {
     const kh2formdiv = document.getElementById("kh2formdiv");
-    const c = window.kh2.forms[id];
+    const c = kh2.forms[id];
     const level = `
     <div>
         <h3>Form Level:</h3>
@@ -83,8 +83,8 @@ function create_stats(id) {
             value=${c.exp.value}
         >
     </div>`;
-    const weapon_options = window.kh2.weapon_dict["Sora"]
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const weapon_options = kh2.weapon_dict["Sora"]
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
     const weapon = `
     <div>
@@ -106,7 +106,7 @@ function create_stats(id) {
 }
 
 function stats_callbacks(id) {
-    const c = window.kh2.forms[id];
+    const c = kh2.forms[id];
     const level = document.getElementById("level");
     level.addEventListener("change", () => {
         if (level.validity.valid)
@@ -133,10 +133,10 @@ function stats_callbacks(id) {
 }
 
 function create_abilities(id) {
-    const c = window.kh2.forms[id];
+    const c = kh2.forms[id];
     const kh2formdiv = document.getElementById("kh2formdiv");
-    const ability_options = window.kh2.ability_list
-        .map((label) => `\n\t<option value=${window.kh2.item_dict[label]}>${label}</option>`)
+    const ability_options = kh2.ability_list
+        .map((label) => `\n\t<option value=${kh2.item_dict[label]}>${label}</option>`)
         .join("");
     let abilities = "";
     for (let i = 0; i < c.abilities.length; i++) {
@@ -158,7 +158,7 @@ function create_abilities(id) {
 }
 
 function ability_callbacks(id) {
-    const c = window.kh2.forms[id];
+    const c = kh2.forms[id];
     const abilities = document.getElementById("abilities");
     abilities.querySelectorAll("select").forEach(select => {
         select.value = c.abilities[select.name] & ~(1 << 15);

@@ -59,15 +59,15 @@ function create_gummi_ships() {
     tab_sel();
     
     const selectedship = document.getElementById("selectedship");
-    selectedship.value = window.kh1.selectedship.value;
+    selectedship.value = kh1.selectedship.value;
     selectedship.addEventListener("change", () => {
-        window.kh1.selectedship.value = selectedship.value;
+        kh1.selectedship.value = selectedship.value;
     });
 }
 
 function create_ship(idx) {
     const kh1gshdiv = document.getElementById("kh1gshdiv");
-    const ship = window.kh1.gummiships[idx];
+    const ship = kh1.gummiships[idx];
     const blockcount = `
     <div>
         <h3>Block Count:</h3>
@@ -159,7 +159,7 @@ function create_ship(idx) {
 function create_block(ship, idx) {
     const kh1gbdiv = document.getElementById("kh1gbdiv");
     const block = ship.blocks[idx];
-    const block_type_options = Object.entries(window.kh1.gummi_block_dict)
+    const block_type_options = Object.entries(kh1.gummi_block_dict)
         .map(([value, label]) => `<option value=${value}>${label}</option>`)
         .join("");
     const block_type = `
@@ -312,119 +312,105 @@ function gummi_block_callbacks(block) {
 
 function create_gummi_inventory() {
     const kh1gdiv = document.getElementById("kh1gdiv");
-    const cockpits = Object.entries(window.kh1.gummi_block_cockpit_dict)
+    const cockpits = Object.entries(kh1.gummi_block_cockpit_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const engines = Object.entries(window.kh1.gummi_block_engine_dict)
+    const engines = Object.entries(kh1.gummi_block_engine_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const armors = Object.entries(window.kh1.gummi_block_armor_dict)
+    const armors = Object.entries(kh1.gummi_block_armor_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const wings = Object.entries(window.kh1.gummi_block_wing_dict)
+    const wings = Object.entries(kh1.gummi_block_wing_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const specials = Object.entries(window.kh1.gummi_block_special_dict)
+    const specials = Object.entries(kh1.gummi_block_special_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const weapons = Object.entries(window.kh1.gummi_block_weapon_dict)
+    const weapons = Object.entries(kh1.gummi_block_weapon_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const upgrades = Object.entries(window.kh1.gummi_block_upgrade_dict)
+    const upgrades = Object.entries(kh1.gummi_block_upgrade_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
             <input
                 type="number"
                 min=0
-                max=${window.kh1.gummi_max_list[value]}
+                max=${kh1.gummi_max_list[value]}
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const blueprints = Object.entries(window.kh1.gummi_blueprint_dict)
-        .map(([label, value]) => `
-        <label style="display: flex; gap: 10px; align-items: center">
-            ${label}: 
-            <input
-                type="number"
-                min=0
-                max=1
-                step=1
-                value=${window.kh1.gummiblocks[value]}
-                name=${value}
-            >
-        </label>`)
-        .join("");
-    const blueprints_fm = !window.kh1.fm ? "" : Object.entries(window.kh1.gummi_blueprint_fm_dict)
+    const blueprints = Object.entries(kh1.gummi_blueprint_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
@@ -433,12 +419,26 @@ function create_gummi_inventory() {
                 min=0
                 max=1
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
         .join("");
-    const designs = !window.kh1.fm ? "" : Object.entries(window.kh1.gummi_block_design_dict)
+    const blueprints_fm = !kh1.fm ? "" : Object.entries(kh1.gummi_blueprint_fm_dict)
+        .map(([label, value]) => `
+        <label style="display: flex; gap: 10px; align-items: center">
+            ${label}: 
+            <input
+                type="number"
+                min=0
+                max=1
+                step=1
+                value=${kh1.gummiblocks[value]}
+                name=${value}
+            >
+        </label>`)
+        .join("");
+    const designs = !kh1.fm ? "" : Object.entries(kh1.gummi_block_design_dict)
         .map(([label, value]) => `
         <label style="display: flex; gap: 10px; align-items: center">
             ${label}: 
@@ -447,7 +447,7 @@ function create_gummi_inventory() {
                 min=0
                 max=99
                 step=1
-                value=${window.kh1.gummiblocks[value]}
+                value=${kh1.gummiblocks[value]}
                 name=${value}
             >
         </label>`)
@@ -477,7 +477,7 @@ function create_gummi_inventory() {
             ${upgrades}
         <h3>Blueprints:</h3>
             ${blueprints}
-        ${window.kh1.fm ? gummiblocks_fm : ""}
+        ${kh1.fm ? gummiblocks_fm : ""}
     </div>`;
     gummi_inventory_callbacks();
 }
@@ -568,48 +568,48 @@ function create_gummi_config() {
 
 function gummi_config_callbacks() {
     const decelerate = document.getElementById("decelerate");
-    decelerate.value = window.kh1.gummi_decelerate.value;
+    decelerate.value = kh1.gummi_decelerate.value;
     decelerate.addEventListener("change", () => {
-        window.kh1.gummi_decelerate.value = decelerate.value;
+        kh1.gummi_decelerate.value = decelerate.value;
     });
     const accelerate = document.getElementById("accelerate");
-    accelerate.value = window.kh1.gummi_accelerate.value;
+    accelerate.value = kh1.gummi_accelerate.value;
     accelerate.addEventListener("change", () => {
-        window.kh1.gummi_accelerate.value = accelerate.value;
+        kh1.gummi_accelerate.value = accelerate.value;
     });
     const transform = document.getElementById("transform");
-    transform.value = window.kh1.gummi_transform.value;
+    transform.value = kh1.gummi_transform.value;
     transform.addEventListener("change", () => {
-        window.kh1.gummi_transform.value = transform.value;
+        kh1.gummi_transform.value = transform.value;
     });
     const scannon = document.getElementById("scannon");
-    scannon.value = window.kh1.gummi_scannon.value;
+    scannon.value = kh1.gummi_scannon.value;
     scannon.addEventListener("change", () => {
-        window.kh1.gummi_scannon.value = scannon.value;
+        kh1.gummi_scannon.value = scannon.value;
     });
     const mcannon = document.getElementById("mcannon");
-    mcannon.value = window.kh1.gummi_mcannon.value;
+    mcannon.value = kh1.gummi_mcannon.value;
     mcannon.addEventListener("change", () => {
-        window.kh1.gummi_mcannon.value = mcannon.value;
+        kh1.gummi_mcannon.value = mcannon.value;
     });
     const lcannon = document.getElementById("lcannon");
-    lcannon.value = window.kh1.gummi_lcannon.value;
+    lcannon.value = kh1.gummi_lcannon.value;
     lcannon.addEventListener("change", () => {
-        window.kh1.gummi_lcannon.value = lcannon.value;
+        kh1.gummi_lcannon.value = lcannon.value;
     });
     const slaser = document.getElementById("slaser");
-    slaser.value = window.kh1.gummi_slaser.value;
+    slaser.value = kh1.gummi_slaser.value;
     slaser.addEventListener("change", () => {
-        window.kh1.gummi_slaser.value = slaser.value;
+        kh1.gummi_slaser.value = slaser.value;
     });
     const mlaser = document.getElementById("mlaser");
-    mlaser.value = window.kh1.gummi_mlaser.value;
+    mlaser.value = kh1.gummi_mlaser.value;
     mlaser.addEventListener("change", () => {
-        window.kh1.gummi_mlaser.value = mlaser.value;
+        kh1.gummi_mlaser.value = mlaser.value;
     });
     const llaser = document.getElementById("llaser");
-    llaser.value = window.kh1.gummi_llaser.value;
+    llaser.value = kh1.gummi_llaser.value;
     llaser.addEventListener("change", () => {
-        window.kh1.gummi_llaser.value = llaser.value;
+        kh1.gummi_llaser.value = llaser.value;
     });
 }

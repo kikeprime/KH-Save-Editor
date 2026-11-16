@@ -92,13 +92,14 @@
             const mainsavefile = document.getElementById("mainsavefile");
             mainsavefile.addEventListener("change", async () => {
                 const file = mainsavefile.files[0];
+                window.kh1 = null;
+                window.kh2 = null;
+                window.khbbs = null;
+                window.kh02 = null;
+                window.kh3 = null;
                 switch (game.value) {
                     case "kh1": {
                         window.kh1 = new KH1(file, false);
-                        window.kh2 = null;
-                        window.kh3 = null;
-                        window.khbbs = null;
-                        window.kh02 = null;
                         await window.kh1.loaded;
                         console.log(String(kh1));
                         kh1.menu();
@@ -106,64 +107,33 @@
                     }
                     case "kh1fm": {
                         window.kh1 = new KH1(file, true);
-                        window.kh2 = null;
-                        window.kh3 = null;
-                        window.khbbs = null;
-                        window.kh02 = null;
                         await window.kh1.loaded;
                         console.log(String(kh1));
                         kh1.menu();
                         break;
                     }
                     case "kh2jp": {
-                        window.kh1 = null;
                         window.kh2 = new KH2(file, 0);
-                        window.kh3 = null;
-                        window.khbbs = null;
-                        window.kh02 = null;
                         await window.kh2.loaded;
                         console.log(String(kh2));
                         kh2.menu();
                         break;
                     }
                     case "kh2us": {
-                        window.kh1 = null;
                         window.kh2 = new KH2(file, 1);
-                        window.kh3 = null;
-                        window.khbbs = null;
-                        window.kh02 = null;
                         await window.kh2.loaded;
                         console.log(String(kh2));
                         kh2.menu();
                         break;
                     }
                     case "kh2fm": {
-                        window.kh1 = null;
                         window.kh2 = new KH2(file, 2);
-                        window.kh3 = null;
-                        window.khbbs = null;
-                        window.kh02 = null;
                         await window.kh2.loaded;
                         console.log(String(kh2));
                         kh2.menu();
                         break;
                     }
-                    case "kh3rmpc": {
-                        window.kh1 = null;
-                        window.kh2 = null;
-                        window.kh3 = new KH3(file, 3, account.value);
-                        window.khbbs = null;
-                        window.kh02 = null;
-                        await window.kh3.loaded;
-                        console.log(String(kh3));
-                        kh3.menu();
-                        break;
-                    }
                     case "kh02": {
-                        window.kh1 = null;
-                        window.kh2 = null;
-                        window.kh3 = null;
-                        window.khbbs = null;
                         window.kh02 = new KH02(file, false, account.value);
                         await window.kh02.loaded;
                         console.log(String(kh02));
@@ -171,14 +141,17 @@
                         break;
                     }
                     case "kh02pc": {
-                        window.kh1 = null;
-                        window.kh2 = null;
-                        window.kh3 = null;
-                        window.khbbs = null;
                         window.kh02 = new KH02(file, true, account.value);
                         await window.kh02.loaded;
                         console.log(String(kh02));
                         kh02.menu();
+                        break;
+                    }
+                    case "kh3rmpc": {
+                        window.kh3 = new KH3(file, 3, account.value);
+                        await window.kh3.loaded;
+                        console.log(String(kh3));
+                        kh3.menu();
                         break;
                     }
                     default:
@@ -238,27 +211,6 @@
                         }
                         break;
                     }
-                    case "kh3rmpc": {
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: kh3.file.name});
-                            const writable = await picker.createWritable();
-                            await writable.write(kh3.save(true));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: kh3.file.name+".decrypted"});
-                            const writable = await picker.createWritable();
-                            await writable.write(kh3.save(false));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        break;
-                    }
                     case "kh02":
                     case "kh02pc": {
                         try {
@@ -280,6 +232,27 @@
                                 if (e.name == "AbortError") return;
                                 return e;
                             }
+                        }
+                        break;
+                    }
+                    case "kh3rmpc": {
+                        try {
+                            const picker = await window.showSaveFilePicker({suggestedName: kh3.file.name});
+                            const writable = await picker.createWritable();
+                            await writable.write(kh3.save(true));
+                            await writable.close();
+                        } catch (e) {
+                            if (e.name == "AbortError") return;
+                            return e;
+                        }
+                        try {
+                            const picker = await window.showSaveFilePicker({suggestedName: kh3.file.name+".decrypted"});
+                            const writable = await picker.createWritable();
+                            await writable.write(kh3.save(false));
+                            await writable.close();
+                        } catch (e) {
+                            if (e.name == "AbortError") return;
+                            return e;
                         }
                         break;
                     }

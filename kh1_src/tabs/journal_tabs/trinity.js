@@ -4,13 +4,13 @@ export function create_trinity() {
     <div id="trinity_unlock">
         <h3>Trinity Unlock Flags:</h3>
         ${
-            window.kh1.trinity_names
+            kh1.trinity_names
                 .map((label, idx) => `
                 <label style="display: flex; align-items: center">
                     <input
                         type="checkbox"
                         value=${1 << idx}
-                        ${window.kh1.trinity_unlock.value & (1 << idx) ? "checked" : ""}
+                        ${kh1.trinity_unlock.value & (1 << idx) ? "checked" : ""}
                     >
                     ${label}
                 </label>`)
@@ -24,7 +24,7 @@ export function create_trinity() {
             <h3>Trinity Type:</h3>
             <select id="kh1jtltabs">
                 ${
-                    window.kh1.trinity_names
+                    kh1.trinity_names
                         .map((label, idx) => `<option value=${idx}>${label}</option>`)
                         .join("")
                 }
@@ -46,7 +46,7 @@ export function create_trinity() {
                 min=0
                 max=255
                 step=1
-                value=${window.kh1.trinity_count[idx > 0 ? idx + 1 : idx]}
+                value=${kh1.trinity_count[idx > 0 ? idx + 1 : idx]}
                 disabled
             >
         </div>`
@@ -54,11 +54,11 @@ export function create_trinity() {
         <div id="trinity_flags">
             <h3>Unlocked Trinities:</h3>
             ${
-                Object.entries(window.kh1.trinity_dict_list[idx])
+                Object.entries(kh1.trinity_dict_list[idx])
                     .map(([label, value]) => {
                         const byte = value != 0x1A40 ?
-                            window.kh1.trinity_flags[Math.floor(value / 16)] :
-                            window.kh1.buffer[0x1C6C + Math.floor(value / 16)]
+                            kh1.trinity_flags[Math.floor(value / 16)] :
+                            kh1.buffer[0x1C6C + Math.floor(value / 16)]
                         return `
                         <label style="display: flex; align-items: center">
                             <input
@@ -82,9 +82,9 @@ function trinity_callbacks() {
     const trinity_unlock = document.getElementById("trinity_unlock");
     trinity_unlock.addEventListener("change", (e) => {
         if (e.target.checked)
-            window.kh1.trinity_unlock.value |= e.target.value;
+            kh1.trinity_unlock.value |= e.target.value;
         else
-            window.kh1.trinity_unlock.value &= ~e.target.value;
+            kh1.trinity_unlock.value &= ~e.target.value;
     });
     const trinity_count = document.getElementById("trinity_count");
     const trinity_flags = document.getElementById("trinity_flags");
@@ -93,17 +93,17 @@ function trinity_callbacks() {
         const bit = e.target.value % 16;
         if (e.target.checked) {
             if (e.target.value != 0x1A40)
-                window.kh1.trinity_flags[idx] |= (1 << bit);
+                kh1.trinity_flags[idx] |= (1 << bit);
             else
-                window.kh1.buffer[0x1C6C + idx] |= (1 << bit);
+                kh1.buffer[0x1C6C + idx] |= (1 << bit);
         }
         else {
             if (e.target.value != 0x1A40)
-                window.kh1.trinity_flags[idx] &= ~(1 << bit);
+                kh1.trinity_flags[idx] &= ~(1 << bit);
             else
-                window.kh1.buffer[0x1C6C + idx] &= ~(1 << bit);
+                kh1.buffer[0x1C6C + idx] &= ~(1 << bit);
         }
         trinity_count.value = trinity_flags.querySelectorAll("input[type=checkbox]:checked").length;
-        window.kh1.trinity_count[trinity_count.name] = trinity_count.value;
+        kh1.trinity_count[trinity_count.name] = trinity_count.value;
     });
 }

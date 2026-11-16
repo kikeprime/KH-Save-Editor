@@ -19,7 +19,7 @@ export function create_general() {
             <option value=2>Mystic</option>
         </select>
     </div>`;
-    const world_options = Object.entries(window.kh1.world_dict)
+    const world_options = Object.entries(kh1.world_dict)
         .map(([value, label]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     const world = `
@@ -38,22 +38,22 @@ export function create_general() {
             min=0
             max=255
             step=1
-            value=${window.kh1.room.value}
+            value=${kh1.room.value}
         >
     </div>`;
-    const flag = `
+    const set = `
     <div>
-        <h3>Flag:</h3>
+        <h3>Set:</h3>
         <input
             type="number"
-            id="flag"
+            id="set"
             min=0
             max=255
             step=1
-            value=${window.kh1.flag.value}
+            value=${kh1.set.value}
         >
     </div>`;
-    const party_options = Object.entries(window.kh1.character_dict)
+    const party_options = Object.entries(kh1.character_dict)
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     const party = `
@@ -83,7 +83,7 @@ export function create_general() {
             min=0
             max=99999
             step=1
-            value=${window.kh1.munny.value}
+            value=${kh1.munny.value}
         >
     </div>`;
     kh1div.innerHTML = `
@@ -96,7 +96,7 @@ export function create_general() {
         <div style="display: flex; gap: 20px">
             ${world}
             ${room}
-            ${flag}
+            ${set}
         </div>
         ${party}
         ${munny}
@@ -105,8 +105,8 @@ export function create_general() {
 }
 
 function create_playtime() {
-    if (window.kh1.playtime != null) {
-        const playtime = window.kh1.get_playtime();
+    if (kh1.playtime != null) {
+        const playtime = kh1.get_playtime();
         console.log(`Playtime: ${playtime}`);
         return `
         <h3>Playtime:</h3>
@@ -173,14 +173,14 @@ function playtime_callbacks() {
             seconds.validity.valid &&
             fraction.validity.valid
         ) {
-            window.kh1.set_playtime(
+            kh1.set_playtime(
                 Number(hours.value),
                 Number(minutes.value),
                 Number(seconds.value),
                 Number(fraction.value),
             );
         }
-        const [h, m, s, f, cs] = window.kh1.get_playtime();
+        const [h, m, s, f, cs] = kh1.get_playtime();
         hours.value = h;
         minutes.value = m;
         seconds.value = s;
@@ -196,56 +196,56 @@ function playtime_callbacks() {
 function general_callbacks() {
     playtime_callbacks();
     const curve = document.getElementById("curve");
-    curve.value = window.kh1.curve.value;
+    curve.value = kh1.curve.value;
     curve.addEventListener("change", () => {
-        window.kh1.curve.value = curve.value;
+        kh1.curve.value = curve.value;
     });
     const path = document.getElementById("path");
-    path.value = window.kh1.path.value;
+    path.value = kh1.path.value;
     path.addEventListener("change", () => {
-        window.kh1.path.value = path.value;
+        kh1.path.value = path.value;
     });
     const world = document.getElementById("world");
-    world.value = window.kh1.world.value;
+    world.value = kh1.world.value;
     world.addEventListener("change", () => {
-        window.kh1.world.value = world.value;
+        kh1.world.value = world.value;
     });
     const room = document.getElementById("room");
     room.addEventListener("change", () => {
         if (room.validity.valid)
-            window.kh1.room.value = room.value;
-        room.value = window.kh1.room.value;
+            kh1.room.value = room.value;
+        room.value = kh1.room.value;
     });
-    const flag = document.getElementById("flag");
-    flag.addEventListener("change", () => {
-        if (flag.validity.valid)
-            window.kh1.flag.value = flag.value;
-        flag.value = window.kh1.flag.value;
+    const set = document.getElementById("set");
+    set.addEventListener("change", () => {
+        if (set.validity.valid)
+            kh1.set.value = set.value;
+        set.value = kh1.set.value;
     });
     const leader = document.getElementById("leader");
-    leader.value = window.kh1.party[0];
+    leader.value = kh1.party[0];
     leader.addEventListener("change", () => {
-        window.kh1.party[0] = leader.value;
+        kh1.party[0] = leader.value;
     });
     const friend1 = document.getElementById("friend1");
-    friend1.value = window.kh1.party[1];
+    friend1.value = kh1.party[1];
     friend1.addEventListener("change", () => {
-        window.kh1.party[1] = friend1.value;
+        kh1.party[1] = friend1.value;
     });
     const friend2 = document.getElementById("friend2");
-    friend2.value = window.kh1.party[2];
+    friend2.value = kh1.party[2];
     friend2.addEventListener("change", () => {
-        window.kh1.party[2] = friend2.value;
+        kh1.party[2] = friend2.value;
     });
     const friend3 = document.getElementById("friend3");
-    friend3.value = window.kh1.party[3];
+    friend3.value = kh1.party[3];
     friend3.addEventListener("change", () => {
-        window.kh1.party[3] = friend3.value;
+        kh1.party[3] = friend3.value;
     });
     const munny = document.getElementById("munny");
     munny.addEventListener("change", () => {
         if (munny.validity.valid)
-            window.kh1.munny.value = munny.value;
-        munny.value = window.kh1.munny.value;
+            kh1.munny.value = munny.value;
+        munny.value = kh1.munny.value;
     });
 }

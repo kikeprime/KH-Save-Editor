@@ -6,7 +6,7 @@ export function create_minigames() {
             <h3>Minigame:</h3>
             <select id="kh1jmgtabs">
                 ${
-                    Object.entries(window.kh1.minigame_dict)
+                    Object.entries(kh1.minigame_dict)
                         .map(([label, value]) => `<option value="${label}">${label}</option>`)
                         .join("")
                 }
@@ -27,7 +27,7 @@ function tab_sel() {
         create_minigame_di();
         minigame_di_callbacks();
     }
-    else if (window.kh1.minigames_with_sub.includes(tab)) {
+    else if (kh1.minigames_with_sub.includes(tab)) {
         create_minigame_with_sub(tab);
         minigame_with_sub_callbacks(tab);
     }
@@ -49,7 +49,7 @@ function create_minigame_di() {
                 min=0
                 max=100
                 step=1
-                value=${window.kh1.sorawins.value}
+                value=${kh1.sorawins.value}
             >
         </label>
         <label style="display: flex; align-items: center; gap: 10px">
@@ -60,7 +60,7 @@ function create_minigame_di() {
                 min=0
                 max=100
                 step=1
-                value=${window.kh1.rikuwins.value}
+                value=${kh1.rikuwins.value}
             >
         </label>
     </div>`;
@@ -74,7 +74,7 @@ function create_minigame_di() {
                 min=0
                 max=255
                 step=1
-                value=${window.kh1.tiduswins.value}
+                value=${kh1.tiduswins.value}
             >
         </label>
         <label style="display: flex; align-items: center; gap: 10px">
@@ -85,7 +85,7 @@ function create_minigame_di() {
                 min=0
                 max=255
                 step=1
-                value=${window.kh1.wakkawins.value}
+                value=${kh1.wakkawins.value}
             >
         </label>
         <label style="display: flex; align-items: center; gap: 10px">
@@ -96,7 +96,7 @@ function create_minigame_di() {
                 min=0
                 max=255
                 step=1
-                value=${window.kh1.selphiewins.value}
+                value=${kh1.selphiewins.value}
             >
         </label>
     </div>`;
@@ -119,7 +119,7 @@ function create_minigame_with_sub(tab) {
     kh1jmgdiv.innerHTML = `
     <div>
         ${
-            Object.entries(window.kh1.minigame_dict[tab])
+            Object.entries(kh1.minigame_dict[tab])
                 .map(([label, value]) => `
                 <div id="${label}">
                     <h3>${label}:</h3>
@@ -132,11 +132,11 @@ function create_minigame_with_sub(tab) {
 
 function create_minigame(tab) {
     const kh1jmgdiv = document.getElementById("kh1jmgdiv");
-    if (tab in window.kh1.minigames_with_scores) {
+    if (tab in kh1.minigames_with_scores) {
         kh1jmgdiv.innerHTML = `
         <div id="${tab}">
             ${
-                Object.entries(window.kh1.minigame_dict[tab])
+                Object.entries(kh1.minigame_dict[tab])
                     .map(([p, t]) => create_score_record(tab, p, t))
                     .join("")
             }
@@ -146,7 +146,7 @@ function create_minigame(tab) {
         kh1jmgdiv.innerHTML = `
         <div id="${tab}">
             ${
-                Object.entries(window.kh1.minigame_dict[tab])
+                Object.entries(kh1.minigame_dict[tab])
                     .map(([p, t]) => create_time_record(tab, p, t))
                     .join("")
             }
@@ -170,7 +170,7 @@ function set_time(hours, minutes, seconds, fraction, fps = 60) {
 
 function create_time_record(tab, p, t) {
     const idx = Math.floor(t / 4);
-    const raw = tab != "Olympus Coliseum" ? window.kh1.minigames[idx] : window.kh1.oc_minigames[idx];
+    const raw = tab != "Olympus Coliseum" ? kh1.minigames[idx] : kh1.oc_minigames[idx];
     if (raw != -1) {
         const time = get_time(raw);
         return `
@@ -226,7 +226,7 @@ function create_time_record(tab, p, t) {
 
 function create_score_record(tab, p, t) {
     const idx = Math.floor(t / 4);
-    const value = window.kh1.minigames[idx];
+    const value = kh1.minigames[idx];
     return `
     <label style="margin-top: 10px; margin-bottom: 0px">${p}:</label>
     <label style="display: flex; align-items: center; gap: 10px">
@@ -238,7 +238,7 @@ function create_score_record(tab, p, t) {
             step=1
             value=${value}
         >
-        ${window.kh1.minigames_with_scores[tab]}
+        ${kh1.minigames_with_scores[tab]}
     </label>`;
 }
 
@@ -246,52 +246,52 @@ function minigame_di_callbacks() {
     const sorawins = document.getElementById("sorawins");
     sorawins.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.sorawins.value = e.target.value;
-        e.target.value = window.kh1.sorawins.value;
+            kh1.sorawins.value = e.target.value;
+        e.target.value = kh1.sorawins.value;
     });
     const rikuwins = document.getElementById("rikuwins");
     rikuwins.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.rikuwins.value = e.target.value;
-        e.target.value = window.kh1.rikuwins.value;
+            kh1.rikuwins.value = e.target.value;
+        e.target.value = kh1.rikuwins.value;
     });
     const tiduswins = document.getElementById("tiduswins");
     tiduswins.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.tiduswins.value = e.target.value;
-        e.target.value = window.kh1.tiduswins.value;
+            kh1.tiduswins.value = e.target.value;
+        e.target.value = kh1.tiduswins.value;
     });
     const wakkawins = document.getElementById("wakkawins");
     wakkawins.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.wakkawins.value = e.target.value;
-        e.target.value = window.kh1.wakkawins.value;
+            kh1.wakkawins.value = e.target.value;
+        e.target.value = kh1.wakkawins.value;
     });
     const selphiewins = document.getElementById("selphiewins");
     selphiewins.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.selphiewins.value = e.target.value;
-        e.target.value = window.kh1.selphiewins.value;
+            kh1.selphiewins.value = e.target.value;
+        e.target.value = kh1.selphiewins.value;
     });
 }
 
 function minigame_with_sub_callbacks(tab) {
-    Object.entries(window.kh1.minigame_dict[tab])
+    Object.entries(kh1.minigame_dict[tab])
         .forEach(([label, value]) => {
             const minigame = document.getElementById(label);
             minigame.addEventListener("click", (e) => {
                 if (e.target.closest("button")) {
                     if (e.target.innerHTML == "Unset") {
                         if (tab != "Olympus Coliseum")
-                            window.kh1.minigames[e.target.name] = -1;
+                            kh1.minigames[e.target.name] = -1;
                         else
-                            window.kh1.oc_minigames[e.target.name] = -1;
+                            kh1.oc_minigames[e.target.name] = -1;
                     }
                     else {
                         if (tab != "Olympus Coliseum")
-                            window.kh1.minigames[e.target.name] = 0;
+                            kh1.minigames[e.target.name] = 0;
                         else
-                            window.kh1.oc_minigames[e.target.name] = 0;
+                            kh1.oc_minigames[e.target.name] = 0;
                     }
                     tab_sel();
                 }
@@ -306,9 +306,9 @@ function minigame_with_sub_callbacks(tab) {
                 });
                 if (values.length == 4) {
                     if (tab != "Olympus Coliseum")
-                        window.kh1.minigames[div.getAttribute("name")] = set_time(...values);
+                        kh1.minigames[div.getAttribute("name")] = set_time(...values);
                     else
-                        window.kh1.oc_minigames[div.getAttribute("name")] = set_time(...values);
+                        kh1.oc_minigames[div.getAttribute("name")] = set_time(...values);
                 }
                 tab_sel();
             });
@@ -320,17 +320,17 @@ function minigame_callbacks(tab) {
     if (tab in kh1.minigames_with_scores) {
         minigame.addEventListener("change", (e) => {
             if (e.target.validity.valid)
-                window.kh1.minigames[e.target.name] = e.target.value;
-            e.target.value = window.kh1.minigames[e.target.name];
+                kh1.minigames[e.target.name] = e.target.value;
+            e.target.value = kh1.minigames[e.target.name];
         });
     }
     else {
         minigame.addEventListener("click", (e) => {
             if (e.target.closest("button")) {
                 if (e.target.innerHTML == "Unset")
-                    window.kh1.minigames[e.target.name] = -1;
+                    kh1.minigames[e.target.name] = -1;
                 else
-                    window.kh1.minigames[e.target.name] = 0;
+                    kh1.minigames[e.target.name] = 0;
                 tab_sel();
             }
         });
@@ -343,7 +343,7 @@ function minigame_callbacks(tab) {
                     values.push(Number(input.value));
             });
             if (values.length == 4)
-                window.kh1.minigames[div.getAttribute("name")] = set_time(...values);
+                kh1.minigames[div.getAttribute("name")] = set_time(...values);
             tab_sel();
         });
     }

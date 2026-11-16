@@ -5,7 +5,7 @@ List of supported games:
 - Kingdom Hearts II Japan
 - Kingdom Hearts II USA (EU should be the same as this)
 - Kingdom Hearts II Final Mix (Remix too)
-- Kingdom Hearts 0.2 Birth by Sleep —A fragmentary passage—
+- Kingdom Hearts 0.2 Birth by Sleep —A fragmentary passage— (PS4 and PC should be the same)
 - Kingdom Hearts III + ReMind (PC only)
 
 Only supported in the Dash version:
@@ -13,26 +13,200 @@ Only supported in the Dash version:
 - Kingdom Hearts Birth by Sleep USA (EU should be the same as this)
 - Kingdom Hearts Birth by Sleep Final Mix (Remix too)
 
-The idea to write my own save editor came from the fact that Kingdom Save Editor is abandoned and it is very barebones in terms of knowledge and it can't be run on Android. For a university assignment I had to work with the ipywidgets Python package so I thought I could use it for my save editor. It turned out that it's not optimized for small screens so I was looking for GUI packages. I mostly stayed with Python since it can be easily used on Android. So after multiple restarts and a second university class influence I landed on Dash.
+This is an online save editor for the Kingdom Hearts series written in pure HTML and JavaScript hosted via GitHub Pages at: https://kikeprime.github.io/KH-Save-Editor
 
-However, I learned about GitHub Pages and the idea of having an online save editor fascinated me so here we go.
-
-So I want to emphasize that the priority is to run the app on smartphones hence the overly vertical alignment.
+The mission of the repo is to create the deepest crossplatform save editor for most of the Kingdom Hearts games. The `main` branch which is not the default branch of the repo anymore is written in Python using Plotly Dash for the GUI and it's kept for the sole reason that it can read save files from emulator RAMs so for especially KH1&2 I'll keep their original Dash versions updated.
 
 ## How to use
 - Select the game and its version. The dropdown groups the selectable versions by game.
 - Select a file with the browser's file picker.
 - The parser doesn't care for now what file you provide so BE CAREFUL with the game and version choices!
-- Make sure the selected game is correct before you press save. The game version doesn't matter but the game does.
+- Make sure the selected game is correct before you press save. The game version doesn't matter FOR NOW but the game does.
 
 # Features
-The feature list is in the `main` branch's README.
+## KH1 features
+- Support for both vanilla and Final Mix save files.
+- The slot's system.bin:
+    - Playtime: Hours, minutes, seconds and the modulo 60 since it's stored in frames which are seconds times 60 (in NTSC builds; I haven't tested any PAL versions).
+- General:
+    - Leveling Curve and Path
+    - World, Room, Set
+    - Party
+    - Munny
+- Characters:
+    - Stats:
+        - Level & EXP
+        - HP & Max HP
+        - MP & Max MP
+        - Sub MP: The orange MP bar. See the repo's wiki for how it works.
+        - Strength & Defense
+        - Elemental Resistances
+        - Unlocked Spells
+    - Equipment:
+        - Weapon
+        - Accessory Slots & Equipped Accessories
+        - Item Slots & Equipped Items
+    - Abilities
+    - Customize:
+        - Sora:
+            - Shortcuts
+            - Magic levels
+            - Unlocked Summons
+        - Party:
+            - Battle AI Settings
+    - Shared Abilities
+- Inventory
+- Jiminy's Journal:
+    - Journal Flags:
+        - Jiminy's Journal unlocked
+        - Heartless are powered up (Battle Level increase flag; End of the World can reenable it)
+        - Gummi Ship Save Point option is usable
+    - Chronicles:
+        - Unlock flags for the ingame Chronicles tab's entries
+    - Ansem's Report
+        - Unlock flags for the ingame Ansem's Report tab's entries
+    - Characters:
+        - Unlock flags for the ingame Characters tab's entries
+        - Heartless Kill Counts
+    - 101 Dalmatians:
+        - Event Flags
+        - Gift Flags
+        - 99 Puppies unlock flags
+    - Trinity List:
+        - Trinity Unlock Flags
+        - Per type options:
+            - Count: Automatically recalculated
+            - Unlocked Trinities
+    - Mini Games:
+        - Minigame records
+        - Destiny Islands:
+            - Sora vs Riku
+            - Sora vs FF Trio (Tidus, Wakka, Selphie)
+    - —Battle Record— (Battle Report in later games):
+        - Heartless defeated
+        - Times defeated
+        - Attacks deflected
+        - Times hit by an enemy
+        - Total item usage
+        - Party member knockouts
+        - Curative spells cast on friend
+        - Hidden Statistics:
+            - Times taken damage
+            - Times using your weapon
+    - Treasures:
+        - Treasure Chest flags (Vanilla chest contents aren't always correct yet but FM should be 100% correct.)
+        - Postcard flags including the vanilla JP exclusive 1st District balcony barrel.
+        - Atlantica Clam flags
+        - Big Ben Door flags
+    - Synthesis:
+        - Synthesized Items flags
+- Config:
+    - Config menu options. It reflects the PS2 versions' options. Some of them are repurposed in Remix versions. PS3 and PC differs in that PC repurposes more options.
+    - Auto Lock
+    - Target Lock
+    - Camera
+    - Vibration
+    - Sound
+    - Data Install & Difficulty (in vanilla they're shared; in FM they're separate)
+- Worlds:
+    - World Status
+    - Landing Points
+    - Progress
+- Misc:
+    - Name of the raft
+    - Backed up keychain
+- Gummi Ships:
+    - Selected Gummi Ship
+    - Name
+    - Block Count
+    - Assembly Area
+    - Transform Pair
+    - Every property of its Gummi Blocks:
+        - Type
+        - Coordinates
+        - Orientation
+        - Color (for now you must specify its ID because I haven't named the shades)
+    - Gummi Inventory including Final Mix exclusives
+    - Gummi Ship Control Config (PC Remix ignores it but PS3 Remix doesn't)
+- Inventory and Ability dropdowns feature Final Mix exclusives in vanilla mode for modding reasons.
 
-Remix PC PNGs are now supported. Press the button to switch to that tool.
+## KH2 features
+- Support for vanilla Japanese, vanilla USA and Final Mix save files. Vanilla JP is entirely my research because it greatly differs from vanilla USA so I had to rediscover the equivalent fields.
+- General:
+    - Global Playtime
+    - Leveling Path
+    - World, Room, Door
+    - Munny
+    - EXP
+    - Current Drive Form and Summon
+- Characters:
+    - Stats:
+        - Level
+        - HP & Max HP
+        - MP & Max MP
+        - Number of applied Strength, Magic, AP and Defense Boosts
+    - Equipment:
+        - Armor Slots & Equipped Armors
+        - Accessory Slots & Equipped Accessories
+        - Item Slots & Equipped Items
+    - Abilities: Due to technical reasons I only allow you to fill max - 2 slots.
+    - Customize:
+        - Everyone:
+            - Auto Reload
+            - Battle Style
+            - Ability Styles
+        - Sora:
+            - Shortcuts
+            - ReFined Shortcut Sets and Current Shortcut Set
+            - ReFined Limit Form Limit Shortcuts
+- Drive Forms:
+    - Stats:
+        - Form Level & EXP
+        - Weapon
+    - Abilities: Due to technical reasons I only allow you to fill max - 2 slots.
+- Inventory
+- Jiminy's Journal:
+    - Bestiary:
+        - Heartless and Nobody kill counts
+        - Reaction Command counters
+        - Limit max scores
+    - Treasures
+    - Minigames
+- Config:
+    - Difficulty
+- Worlds:
+    - Playtime
+    - Progress Flags
+    - Place Scripts
+
+## KH0.2 features
+- Unlike the rest of the supported games, all slots are in one big file thus most config options affect all of them.
+- Both decrypted raw files and the PC PNG are directly supported because there's no need for slot management.
+- A few global config options.
+
+## KH3 features
+- Support for both raw encrypted and decrypted save files
+- Proper decryption and encryption
+- You need to provide your account ID if it's not 1638
+- Saving will put out both encrypted and decrypted files
+- Playtime
+- Desire and Power Choices
+- Party
+- Munny
+- EXP
+- Difficulty
+- Advanced general options:
+    - Map Path and Map Spawn
+    - Player Script and Player Pawn
+
+## Remix PC PNG support
+- All legacy PC games' PNG files can be managed in the online version.
+- It's an independent tool from the save editor.
+- Press the "Open KH Remix PNG Editor" button to switch to this tool. There's a self explanatory button there to switch back.
 
 ## What not to expect
 - No memory card file support. Use folder type memory card instead.
-- The online version CANNOT attach to emulators.
+- This online version CANNOT attach to emulators.
 
 # Documentation
 For now, on the `main` branch `kh1_src/kh1.py` and `kh2_src/kh2.py` double as save file documentations for the respective games. It's another long term goal to create user-friendly documentations.

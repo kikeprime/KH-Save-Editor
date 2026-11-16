@@ -6,11 +6,11 @@ export function create_misc() {
         <input
             type="text"
             id="raft"
-            value="${window.kh1.raft.decode()}"
+            value="${kh1.raft.decode()}"
         >
     </div>`;
-    const weapon_options = Object.entries(window.kh1.weapon_dict)
-        .filter(([label, value]) => value < window.kh1.weapon_dict["Mage's Staff"])
+    const weapon_options = Object.entries(kh1.weapon_dict)
+        .filter(([label, value]) => value < kh1.weapon_dict["Mage's Staff"])
         .map(([label, value]) => `\n\t<option value=${value}>${label}</option>`)
         .join("");
     const weapon_backup = `
@@ -31,12 +31,12 @@ export function create_misc() {
 function misc_callbacks() {
     const raft = document.getElementById("raft");
     raft.addEventListener("change", () => {
-        window.kh1.raft.encode(raft.value);
-        raft.value = window.kh1.raft.decode();
+        kh1.raft.encode(raft.value);
+        raft.value = kh1.raft.decode();
     });
     const weapon_backup = document.getElementById("weapon_backup");
-    weapon_backup.value = window.kh1.weapon_backup.value;
+    weapon_backup.value = kh1.weapon_backup.value;
     weapon_backup.addEventListener("change", () => {
-        window.kh1.weapon_backup.value = weapon_backup.value;
+        kh1.weapon_backup.value = weapon_backup.value;
     });
 }

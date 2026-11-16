@@ -28,7 +28,7 @@ function __create_inventory(tab) {
     let items = null;
     switch (tab) {
         case "Consumables": {
-            items = Object.fromEntries(Object.entries(window.kh1.item_dict)
+            items = Object.fromEntries(Object.entries(kh1.item_dict)
                 .filter(([label, value]) => {
                     return !label.includes("Unused") && (
                         (value >= 0x01 && value < 0x09) ||
@@ -39,7 +39,7 @@ function __create_inventory(tab) {
             break;
         }
         case "Synthesis Materials": {
-            items = Object.fromEntries(Object.entries(window.kh1.item_dict)
+            items = Object.fromEntries(Object.entries(kh1.item_dict)
                 .filter(([label, value]) => {
                     return !label.includes("Unused") && (
                         (value >= 0x09 && value < 0x11) ||
@@ -50,21 +50,21 @@ function __create_inventory(tab) {
             break;
         }
         case "Accessories": {
-            items = Object.fromEntries(Object.entries(window.kh1.accessory_dict)
+            items = Object.fromEntries(Object.entries(kh1.accessory_dict)
                 .filter(([label, value]) => {
                     return !label.includes("Unused") && value > 0;
                 }));
             break;
         }
         case "Weapons": {
-            items = Object.fromEntries(Object.entries(window.kh1.weapon_dict)
+            items = Object.fromEntries(Object.entries(kh1.weapon_dict)
                 .filter(([label, value]) => {
                     return !label.includes("Unused") && value > 0;
                 }));
             break;
         }
         case "Key Items": {
-            items = Object.fromEntries(Object.entries(window.kh1.item_dict)
+            items = Object.fromEntries(Object.entries(kh1.item_dict)
                 .filter(([label, value]) => {
                     return !label.includes("Unused") && (
                         (value >= 0x95 && value < 0x98) ||
@@ -74,7 +74,7 @@ function __create_inventory(tab) {
             break;
         }
         case "Unused": {
-            items = Object.fromEntries(Object.entries(window.kh1.item_dict)
+            items = Object.fromEntries(Object.entries(kh1.item_dict)
                 .filter(([label, value]) => {
                     return label.includes("Unused");
                 })
@@ -91,7 +91,7 @@ function __create_inventory(tab) {
                 min=0
                 max=99
                 step=1
-                value=${window.kh1.inventory[value]}
+                value=${kh1.inventory[value]}
                 name=${value}
             >
         </label>`)
@@ -108,7 +108,7 @@ function inventory_callbacks() {
     const inventory = document.getElementById("inventory");
     inventory.addEventListener("change", (e) => {
         if (e.target.validity.valid)
-            window.kh1.inventory[e.target.name] = e.target.value;
-        e.target.value = window.kh1.inventory[e.target.name];
+            kh1.inventory[e.target.name] = e.target.value;
+        e.target.value = kh1.inventory[e.target.name];
     });
 }

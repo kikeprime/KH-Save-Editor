@@ -248,7 +248,7 @@ export default class KH1 {
         
         this.world = new dt.U32(0x2040, this.data);
         this.room = new dt.U32(0x2044, this.data);
-        this.flag = new dt.U32(0x2048, this.data);
+        this.set = new dt.U32(0x2048, this.data);
         
         this.gummi_tutorial = new dt.U8(0x2405, this.data);
         this.selectedship = new dt.U8(0x2410, this.data);
