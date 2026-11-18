@@ -115,9 +115,25 @@ class KH1GummiShip {
     }
 }
 
+class KH1GummiMission {
+    constructor(offset, data) {
+        this.offset = offset;
+        this.data = data;
+        this.enemies = new dt.U32(offset+0x00, data);
+        this.obstacles = new dt.U32(offset+0x04, data);
+        this.power = new dt.U32(offset+0x08, data);
+        this.armor = new dt.U32(offset+0x0C, data);
+        this.shields = new dt.U32(offset+0x10, data);
+        this.special = new dt.U32(offset+0x14, data);
+        this.blocks = new dt.U32(offset+0x18, data);
+        this.blueprints = new dt.U32(offset+0x1C, data);
+        this.world = new dt.U32(offset+0x20, data);
+    }
+}
+
 export default class KH1 {
     constructor(file, fm) {
-        this.file = file
+        this.file = file;
         this.fm = fm;
         dicts(this);
         this.loaded = this._load();
@@ -131,7 +147,7 @@ export default class KH1 {
     }
     
     async load_sys(file) {
-        this.sysfile = file
+        this.sysfile = file;
         const buffer = await this.sysfile.arrayBuffer();
         this.sysbuffer = new Uint8Array(buffer);
         this.sysdata = new DataView(buffer);
@@ -300,6 +316,14 @@ export default class KH1 {
             this.gummi_slaser = new dt.U32(0xBF59, this.data);
             this.gummi_mlaser = new dt.U32(0xBF5D, this.data);
             this.gummi_llaser = new dt.U32(0xBF61, this.data);
+            this.gummi_missions = [];
+            for (let i = 0; i < 13; i++) {
+                this.gummi_missions.push(new KH1GummiMission(0xC0E0+i*16*4, this.data));
+            }
+            this.gummi_missions_high_scores = [];
+            for (let i = 0; i < 13; i++) {
+                this.gummi_missions_high_scores.push(new KH1GummiMission(0xC8E0+i*16*4, this.data));
+            }
             this.difficulty = new dt.U32(0x1642C, this.data);
             this.journal_complete = new dt.U8(0x16474, this.data);
         }
@@ -391,10 +415,10 @@ export default class KH1 {
     
     toString() {
         return `KH1(
-    Final Mix: ${this.fm}
-${String(this.sora)}
-    Path: ${["Warrior", "Guardian", "Mystic"][this.path.value]}
-    Curve: ${["Dawn", "Midday", "Dusk"][this.curve.value]}
+    Final Mix: ${this.fm},
+${String(this.sora)},
+    Path: ${["Warrior", "Guardian", "Mystic"][this.path.value]},
+    Curve: ${["Dawn", "Midday", "Dusk"][this.curve.value]},
 )`;
     }
 }

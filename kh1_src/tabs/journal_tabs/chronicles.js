@@ -1,7 +1,7 @@
 export function create_chronicles() {
     const kh1jdiv = document.getElementById("kh1jdiv");
     let chronicles = `<div id="chronicles">`;
-    Object.entries(window.kh1.chronicles_dict).forEach(([label, value], idx) => {
+    Object.entries(kh1.chronicles_dict).forEach(([label, value], idx) => {
         chronicles += `
         <h3>${label}</h3>
         <label style="display: flex; align-items: center">
@@ -9,7 +9,7 @@ export function create_chronicles() {
                 type="radio"
                 name=${idx}
                 value=0
-                ${window.kh1.chronicles[idx] == 0 ? "checked" : ""}
+                ${kh1.chronicles[idx] == 0 ? "checked" : ""}
             >
             Locked
         </label>`;
@@ -20,7 +20,7 @@ export function create_chronicles() {
                     type="radio"
                     name=${idx}
                     value=${1 << (7 - i)}
-                    ${window.kh1.chronicles[idx] & (1 << (7 - i)) ? "checked" : ""}
+                    ${kh1.chronicles[idx] & (1 << (7 - i)) ? "checked" : ""}
                 >
                 ${"Part " + String(i + 1)}
             </label>`;
@@ -37,6 +37,6 @@ export function create_chronicles() {
 function chronicles_callbacks() {
     const chronicles = document.getElementById("chronicles");
     chronicles.addEventListener("change", (e) => {
-        window.kh1.chronicles[e.target.name] = e.target.value;
+        kh1.chronicles[e.target.name] = e.target.value;
     });
 }

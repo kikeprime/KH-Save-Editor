@@ -8,6 +8,7 @@ export function create_gummi() {
                 <option value="Ships">Ships</option>
                 <option value="Gummi Inventory">Gummi Inventory</option>
                 <option value="Control Config">Control Config</option>
+                ${kh1.fm ? `<option value="Gummi Ship Missions">Gummi Ship Missions</option>` : ""}
             </select>
         </div>
         <div id="kh1gdiv"></div>
@@ -25,6 +26,10 @@ export function create_gummi() {
             }
             case "Control Config": {
                 create_gummi_config();
+                break;
+            }
+            case "Gummi Ship Missions": {
+                create_gummi_missions();
                 break;
             }
         }
@@ -611,5 +616,288 @@ function gummi_config_callbacks() {
     llaser.value = kh1.gummi_llaser.value;
     llaser.addEventListener("change", () => {
         kh1.gummi_llaser.value = llaser.value;
+    });
+}
+
+function create_gummi_missions() {
+    const kh1gdiv = document.getElementById("kh1gdiv");
+    const mission_worlds = Object.entries({
+        "Traverse Town": 0x00,
+        "Wonderland": 0x01,
+        "Deep Jungle": 0x02,
+        "Agrabah": 0x05,
+        "Atlantica": 0x06,
+        "Halloween Town": 0x07,
+        "Olympus Coliseum": 0x08,
+        "Neverland": 0x09,
+        "Hollow Bastion": 0x0C,
+        "End of the World": 0x0D,
+    })
+        .map(([label, value]) => `<option value=${value}>${label}</option>`)
+        .join("");
+    kh1gdiv.innerHTML = `
+    <div>
+        <select id="kh1gmtabs">
+            ${mission_worlds}
+        </select>
+        <div id="kh1gmdiv"></div>
+    </div>`;
+    const kh1gmdiv = document.getElementById("kh1gmdiv");
+    const kh1gmtabs = document.getElementById("kh1gmtabs");
+    function tab_sel() {
+        const mission = kh1.gummi_missions[kh1gmtabs.value];
+        const enemies = `
+        <div>
+            <h3>Enemy Ships:</h3>
+            <input
+                type="number"
+                name="enemies"
+                value=${mission.enemies.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const obstacles = `
+        <div>
+            <h3>Obstacles:</h3>
+            <input
+                type="number"
+                name="obstacles"
+                value=${mission.obstacles.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const power = `
+        <div>
+            <h3>Power:</h3>
+            <input
+                type="number"
+                name="power"
+                value=${mission.power.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const armor = `
+        <div>
+            <h3>Armor:</h3>
+            <input
+                type="number"
+                name="armor"
+                value=${mission.armor.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const shields = `
+        <div>
+            <h3>Shields:</h3>
+            <input
+                type="number"
+                name="shields"
+                value=${mission.shields.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const special = `
+        <div>
+            <h3>Special:</h3>
+            <input
+                type="number"
+                name="special"
+                value=${mission.special.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const blocks = `
+        <div>
+            <h3>Gummi Blocks:</h3>
+            <input
+                type="number"
+                name="blocks"
+                value=${mission.blocks.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const blueprints = `
+        <div>
+            <h3>Blueprints:</h3>
+            <input
+                type="number"
+                name="blueprints"
+                value=${mission.blueprints.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const world_options = Object.entries(kh1.world_dict)
+            .map(([value, label]) => `\n\t<option value=${label != "Monstro" ? value : 0x11}>${label}</option>`)
+            .join("");
+        const world = `
+        <div>
+            <h3>World Departed From:</h3>
+            <select name="world">
+                ${world_options}
+            </select>
+        </div>`;
+        const missionh = kh1.gummi_missions_high_scores[kh1gmtabs.value];
+        const enemiesh = `
+        <div>
+            <h3>Enemy Ships:</h3>
+            <input
+                type="number"
+                name="enemies"
+                value=${missionh.enemies.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const obstaclesh = `
+        <div>
+            <h3>Obstacles:</h3>
+            <input
+                type="number"
+                name="obstacles"
+                value=${missionh.obstacles.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const powerh = `
+        <div>
+            <h3>Power:</h3>
+            <input
+                type="number"
+                name="power"
+                value=${missionh.power.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const armorh = `
+        <div>
+            <h3>Armor:</h3>
+            <input
+                type="number"
+                name="armor"
+                value=${missionh.armor.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const shieldsh = `
+        <div>
+            <h3>Shields:</h3>
+            <input
+                type="number"
+                name="shields"
+                value=${missionh.shields.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const specialh = `
+        <div>
+            <h3>Special:</h3>
+            <input
+                type="number"
+                name="special"
+                value=${missionh.special.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const blocksh = `
+        <div>
+            <h3>Gummi Blocks:</h3>
+            <input
+                type="number"
+                name="blocks"
+                value=${missionh.blocks.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        const blueprintsh = `
+        <div>
+            <h3>Blueprints:</h3>
+            <input
+                type="number"
+                name="blueprints"
+                value=${missionh.blueprints.value}
+                min=0
+                max=999
+                step=1
+            >
+        </div>`;
+        kh1gmdiv.innerHTML = `
+        <div style="display: flex; gap: 20px">
+            <div id="gummi_missions">
+                <h3>Score Report:</h3>
+                ${enemies}
+                ${obstacles}
+                ${power}
+                ${armor}
+                ${shields}
+                ${special}
+                ${blocks}
+                ${blueprints}
+                ${world}
+            </div>
+            <div id="gummi_missions_high_scores">
+                <h3>High Score Report:</h3>
+                ${enemiesh}
+                ${obstaclesh}
+                ${powerh}
+                ${armorh}
+                ${shieldsh}
+                ${specialh}
+                ${blocksh}
+                ${blueprintsh}
+                ${world}
+            </div>
+        </div>`
+        gummi_missions_callbacks(kh1gmtabs.value);
+    }
+    kh1gmtabs.addEventListener("change", () => tab_sel());
+    tab_sel();
+}
+
+function gummi_missions_callbacks(idx) {
+    const mission = kh1.gummi_missions[idx];
+    const gummi_missions = document.getElementById("gummi_missions");
+    gummi_missions.querySelector("select").value = mission.world.value;
+    gummi_missions.addEventListener("change", (e) => {
+        if (e.target.validity.valid)
+            mission[e.target.name].value = e.target.value;
+        e.target.value = mission[e.target.name].value;
+    });
+    
+    const missionh = kh1.gummi_missions_high_scores[idx];
+    const gummi_missions_high_scores = document.getElementById("gummi_missions_high_scores");
+    gummi_missions_high_scores.querySelector("select").value = missionh.world.value;
+    gummi_missions_high_scores.addEventListener("change", (e) => {
+        if (e.target.validity.valid)
+            missionh[e.target.name].value = e.target.value;
+        e.target.value = missionh[e.target.name].value;
     });
 }

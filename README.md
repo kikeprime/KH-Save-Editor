@@ -116,18 +116,30 @@ The mission of the repo is to create the deepest crossplatform save editor for m
     - Name of the raft
     - Backed up keychain
 - Gummi Ships:
-    - Selected Gummi Ship
-    - Name
-    - Block Count
-    - Assembly Area
-    - Transform Pair
-    - Every property of its Gummi Blocks:
-        - Type
-        - Coordinates
-        - Orientation
-        - Color (for now you must specify its ID because I haven't named the shades)
+    - Ships:
+        - Selected Gummi Ship
+        - Name
+        - Block Count
+        - Assembly Area
+        - Transform Pair
+        - Every property of its Gummi Blocks:
+            - Type
+            - Coordinates
+            - Orientation
+            - Color (for now you must specify its ID because I haven't named the shades)
     - Gummi Inventory including Final Mix exclusives
     - Gummi Ship Control Config (PC Remix ignores it but PS3 Remix doesn't)
+    - Gummi Ship Missions:
+        - Score Report & High Score Report:
+            - Enemy Ships
+            - Obstacles
+            - Power
+            - Armor
+            - Shields
+            - Special
+            - Gummi Blocks
+            - Blueprints
+            - World Departed From
 - Inventory and Ability dropdowns feature Final Mix exclusives in vanilla mode for modding reasons.
 
 ## KH2 features
