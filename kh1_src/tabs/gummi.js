@@ -629,7 +629,7 @@ function create_gummi_missions() {
         "Atlantica": 0x06,
         "Halloween Town": 0x07,
         "Olympus Coliseum": 0x08,
-        "Neverland": 0x09,
+        "Neverland": 0x0A,
         "Hollow Bastion": 0x0C,
         "End of the World": 0x0D,
     })
