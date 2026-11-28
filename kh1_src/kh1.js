@@ -317,11 +317,11 @@ export default class KH1 {
             this.gummi_mlaser = new dt.U32(0xBF5D, this.data);
             this.gummi_llaser = new dt.U32(0xBF61, this.data);
             this.gummi_missions = [];
-            for (let i = 0; i < 13; i++) {
+            for (let i = 0; i < 14; i++) {
                 this.gummi_missions.push(new KH1GummiMission(0xC0E0+i*16*4, this.data));
             }
             this.gummi_missions_high_scores = [];
-            for (let i = 0; i < 13; i++) {
+            for (let i = 0; i < 14; i++) {
                 this.gummi_missions_high_scores.push(new KH1GummiMission(0xC8E0+i*16*4, this.data));
             }
             this.difficulty = new dt.U32(0x1642C, this.data);
