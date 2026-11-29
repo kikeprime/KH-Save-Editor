@@ -336,9 +336,9 @@ export default class KH2 {
     
     toString() {
         return `KH2(
-    Version: ${["Vanilla JP", "Vanilla USA", "Final Mix"][this.version]}
-${String(this.characters[0])}
-    Path: ${["Warrior", "Guardian", "Mystic"][this.characters[0].path.value]}
+    Version: ${["Vanilla JP", "Vanilla USA", "Final Mix"][this.version]},
+    ${String(this.characters[0]).split("\n").join("\n    ")},
+    Path: ${["Warrior", "Guardian", "Mystic"][this.characters[0].path.value]},
 )`;
     }
 }

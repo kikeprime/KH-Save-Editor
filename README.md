@@ -5,13 +5,11 @@ List of supported games:
 - Kingdom Hearts II Japan
 - Kingdom Hearts II USA (EU should be the same as this)
 - Kingdom Hearts II Final Mix (Remix too)
-- Kingdom Hearts 0.2 Birth by Sleep —A fragmentary passage— (PS4 and PC should be the same)
-- Kingdom Hearts III + ReMind (PC only)
-
-Only supported in the Dash version:
 - Kingdom Hearts Birth by Sleep Japan
 - Kingdom Hearts Birth by Sleep USA (EU should be the same as this)
 - Kingdom Hearts Birth by Sleep Final Mix (Remix too)
+- Kingdom Hearts 0.2 Birth by Sleep —A fragmentary passage— (PS4 and PC should be the same)
+- Kingdom Hearts III + ReMind (PC only)
 
 This is an online save editor for the Kingdom Hearts series written in pure HTML and JavaScript hosted via GitHub Pages at: https://kikeprime.github.io/KH-Save-Editor
 
@@ -190,6 +188,13 @@ The mission of the repo is to create the deepest crossplatform save editor for m
     - Playtime
     - Progress Flags
     - Place Scripts
+
+## KHBBS features
+UNDER PORTING FROM DASH!!!
+- General:
+    - Playtime: Hours, minutes, seconds
+    - World, Room, Door
+    - Munny
 
 ## KH0.2 features
 - Unlike the rest of the supported games, all slots are in one big file thus most config options affect all of them.

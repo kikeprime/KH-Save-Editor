@@ -30,18 +30,18 @@ export class KH2Character {
     
     toString() {
         return `${this.name}(
-    Level: ${this.level.value}
-    HP: ${this.hp.value}
-    Max HP: ${this.maxhp.value}
-    MP: ${this.mp.value}
-    Max MP: ${this.maxmp.value}
-    AP Boosts: ${this.apboost.value}
-    Strength Boosts: ${this.strengthboost.value}
-    Magic Boosts: ${this.magicboost.value}
-    Defense Boosts: ${this.defenseboost.value}
-    Armor Slots: ${this.armorslots.value}
-    Accessory Slots: ${this.accessoryslots.value}
-    Item Slots: ${this.itemslots.value}
+    Level: ${this.level.value},
+    HP: ${this.hp.value},
+    Max HP: ${this.maxhp.value},
+    MP: ${this.mp.value},
+    Max MP: ${this.maxmp.value},
+    AP Boosts: ${this.apboost.value},
+    Strength Boosts: ${this.strengthboost.value},
+    Magic Boosts: ${this.magicboost.value},
+    Defense Boosts: ${this.defenseboost.value},
+    Armor Slots: ${this.armorslots.value},
+    Accessory Slots: ${this.accessoryslots.value},
+    Item Slots: ${this.itemslots.value},
 )`;
     }
 }

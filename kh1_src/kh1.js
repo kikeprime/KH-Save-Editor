@@ -30,18 +30,18 @@ class KH1Character {
     
     toString() {
         return `${this.name}(
-    Level: ${this.level.value}
-    HP: ${this.hp.value}
-    Max HP: ${this.maxhp.value}
-    MP: ${this.mp.value}
-    Max MP: ${this.maxmp.value}
-    Max AP: ${this.maxap.value}
-    Strength: ${this.strength.value}
-    Defense: ${this.defense.value}
-    Accessory Slots: ${this.accessoryslots.value}
-    Item Slots: ${this.itemslots.value}
-    Sub MP: ${this.submp.value} (${this.submp.value / 0x1E} ${this.submp.value % 0x1E})
-    EXP: ${this.exp.value}
+    Level: ${this.level.value},
+    HP: ${this.hp.value},
+    Max HP: ${this.maxhp.value},
+    MP: ${this.mp.value},
+    Max MP: ${this.maxmp.value},
+    Max AP: ${this.maxap.value},
+    Strength: ${this.strength.value},
+    Defense: ${this.defense.value},
+    Accessory Slots: ${this.accessoryslots.value},
+    Item Slots: ${this.itemslots.value},
+    Sub MP: ${this.submp.value} (${this.submp.value / 0x1E} ${this.submp.value % 0x1E}),
+    EXP: ${this.exp.value},
 )`;
     }
 }
@@ -416,7 +416,7 @@ export default class KH1 {
     toString() {
         return `KH1(
     Final Mix: ${this.fm},
-${String(this.sora)},
+    ${String(this.sora).split("\n").join("\n    ")},
     Path: ${["Warrior", "Guardian", "Mystic"][this.path.value]},
     Curve: ${["Dawn", "Midday", "Dusk"][this.curve.value]},
 )`;
