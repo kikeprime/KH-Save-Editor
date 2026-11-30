@@ -85,7 +85,7 @@ function weapon_dicts(obj) {
             "Sweetstack (Ventus)": 0x1C,
             "Sweetstack (Aqua)": 0x1D,
             "Sweetstack (Terra)": 0x1E,
-            [`${obj.version > 0 ? "Kingdom Key D" : "Unused 0x1F"}`]: 0x1F,
+            [`${obj.version == 0 ? "Kingdom Key D" : "Unused 0x1F"}`]: 0x1F,
             "Unused 0x20": 0x20,
             "Frolic Frame": 0x21,
             "Lost Memory": 0x22,
@@ -95,7 +95,7 @@ function weapon_dicts(obj) {
             "Darkgnaw": 0x26,
             "Ends of the Earth": 0x27,
             "Chaos Ripper": 0x28,
-            [`${obj.version > 0 ? "Ultima Cannon" : "Void Gear (Ventus)"}`]: 0x29,
+            [`${obj.version == 0 ? "Ultima Cannon" : "Void Gear (Ventus)"}`]: 0x29,
         };
         const f = {
             "Void Gear (Aqua)": 0x2A,

@@ -50,7 +50,13 @@ export default class KHBBS {
     }
     
     parse_data_vanilla_jp() {
-        this.character = new h.KHBBSCharacter(this.name, 0x5654, this.data);
+        this.commands = [];
+        for (let i = 0; i < 0x200; i++) {
+            this.commands.push(
+                new h.KHBBSCommand(0x33FC+i*0x0A, this.data, this.fm)
+            );
+        }
+        this.character = new h.KHBBSCharacter(this.name, 0x5654, this.data, this.version);
         this.deck = new dt.U8(0x58D8, this.data);
         this.difficulty = new dt.U8(0x58FC, this.data);
         this.total_medals = new dt.U32(0xF7B8, this.data);
@@ -58,11 +64,25 @@ export default class KHBBS {
     }
     
     parse_data_vanilla_usa() {
-        this.character = new h.KHBBSCharacter(this.name, 0x59A8, this.data);
+        this.commands = [];
+        for (let i = 0; i < 0x200; i++) {
+            this.commands.push(
+                new h.KHBBSCommand(0x3488+i*0x0A, this.data, this.fm)
+            );
+        }
+        this.character = new h.KHBBSCharacter(this.name, 0x59A8, this.data, this.version);
+        this.total_medals = new dt.U32(0xFBC8, this.data);
     }
     
     parse_data_fm() {
-        this.character = new h.KHBBSCharacter(this.name, 0x59D0, this.data);
+        this.commands = [];
+        for (let i = 0; i < 0x200; i++) {
+            this.commands.push(
+                new h.KHBBSCommand(0x3498+i*0x0A, this.data, this.fm)
+            );
+        }
+        this.character = new h.KHBBSCharacter(this.name, 0x59D0, this.data, this.version);
+        this.total_medals = new dt.U32(0xFE88, this.data);
     }
     
     calculate_checksum() {
@@ -107,11 +127,11 @@ export default class KHBBS {
                     tabs.create_general();
                     break;
                 }
-                /*
                 case "Character": {
                     tabs.create_character();
                     break;
                 }
+                /*
                 case "Commands": {
                     tabs.create_commands();
                     break;

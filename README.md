@@ -189,12 +189,20 @@ The mission of the repo is to create the deepest crossplatform save editor for m
     - Progress Flags
     - Place Scripts
 
-## KHBBS features
+## BBS features
 UNDER PORTING FROM DASH!!!
 - General:
     - Playtime: Hours, minutes, seconds
     - World, Room, Door
     - Munny
+- Character:
+    - Weapon
+    - Level & EXP
+    - HP & Max HP
+    - Strength, Magic, Defense
+    - Resistances: Fire, Blizzard, Thunder, Dark
+    - Arena Level
+    - Arena Medals & Total Arena Medals
 
 ## KH0.2 features
 - Unlike the rest of the supported games, all slots are in one big file thus most config options affect all of them.
