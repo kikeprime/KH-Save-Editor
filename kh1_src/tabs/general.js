@@ -1,6 +1,48 @@
 export function create_general() {
     const kh1div = document.getElementById("kh1div");
     const playtime = create_playtime();
+    const level_sys = !kh1.level_sys ? "" : `
+    <label style="display: flex; align-items: center; gap: 10px">
+        Preview Level:
+        <input
+            type="number"
+            id="level_sys"
+            value=${kh1.level_sys.value}
+            min=0
+            max=100
+            step=1
+        >
+    </label>`;
+    const munny_sys = !kh1.munny_sys ? "" : `
+    <label style="display: flex; align-items: center; gap: 10px">
+        Preview Munny:
+        <input
+            type="number"
+            id="munny_sys"
+            value=${kh1.munny_sys.value}
+            min=0
+            max=999999
+            step=1
+        >
+    </label>`;
+    const room_sys = !kh1.room_sys ? "" : `
+    <label style="display: flex; align-items: center; gap: 10px">
+        Preview Room:
+        <input
+            type="text"
+            id="room_sys"
+            value="${kh1.room_sys.value.replace(/\0+$/, "")}"
+        >
+    </label>`;
+    const difficulty_sys = !kh1.difficulty_sys ? "" : `
+    <label style="display: flex; align-items: center; gap: 10px">
+        Preview Difficulty:
+        <select id="difficulty_sys">
+            <option value=0>${kh1.fm ? "Beginner" : "Normal"}</option>
+            <option value=1>${kh1.fm ? "Standard" : "Expert"}</option>
+            ${kh1.fm ? "<option value=2>Proud</option>" : ""}
+        </select>
+    </label>`;
     const curve = `
     <div>
         <h3>Leveling curve:</h3>
@@ -81,7 +123,7 @@ export function create_general() {
             type="number"
             id="munny"
             min=0
-            max=99999
+            max=999999
             step=1
             value=${kh1.munny.value}
         >
@@ -89,6 +131,13 @@ export function create_general() {
     kh1div.innerHTML = `
     <div>
         ${playtime}
+        <table border="1px">
+            ${kh1.playtime != null ? "<h3>Load Menu Preview:</h3>" : ""}
+            ${level_sys}
+            ${munny_sys}
+            ${room_sys}
+            ${difficulty_sys}
+        </table>
         <div style="display: flex; gap: 20px">
             ${curve}
             ${path}
@@ -195,6 +244,37 @@ function playtime_callbacks() {
 
 function general_callbacks() {
     playtime_callbacks();
+    if (kh1.level_sys) {
+        const level_sys = document.getElementById("level_sys");
+        level_sys.addEventListener("change", () => {
+            if (level_sys.validity.valid)
+                kh1.level_sys.value = level_sys.value;
+            level_sys.value = kh1.level_sys.value;
+        });
+    }
+    if (kh1.munny_sys) {
+        const munny_sys = document.getElementById("munny_sys");
+        munny_sys.addEventListener("change", () => {
+            if (munny_sys.validity.valid)
+                kh1.munny_sys.value = munny_sys.value;
+            munny_sys.value = kh1.munny_sys.value;
+        });
+    }
+    if (kh1.room_sys) {
+        const room_sys = document.getElementById("room_sys");
+        room_sys.addEventListener("change", () => {
+            if (room_sys.validity.valid)
+                kh1.room_sys.value = room_sys.value;
+            room_sys.value = kh1.room_sys.value.replace(/\0+$/, "");
+        });
+    }
+    if (kh1.difficulty_sys) {
+        const difficulty_sys = document.getElementById("difficulty_sys");
+        difficulty_sys.value = kh1.difficulty_sys.value;
+        difficulty_sys.addEventListener("change", () => {
+            kh1.difficulty_sys.value = difficulty_sys.value;
+        });
+    }
     const curve = document.getElementById("curve");
     curve.value = kh1.curve.value;
     curve.addEventListener("change", () => {

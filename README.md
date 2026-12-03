@@ -26,6 +26,11 @@ The mission of the repo is to create the deepest crossplatform save editor for m
 - Support for both vanilla and Final Mix save files.
 - The slot's system.bin:
     - Playtime: Hours, minutes, seconds and the modulo 60 since it's stored in frames which are seconds times 60 (in NTSC builds; I haven't tested any PAL versions).
+    - Load Menu Preview:
+        - Preview Level
+        - Preview Munny
+        - Preview Room
+        - Preview Difficulty: Doesn't exist in vanilla JP so in vanilla mode the file's content is checked to decide if it's a vanilla USA one or vanilla JP one.
 - General:
     - Leveling Curve and Path
     - World, Room, Set

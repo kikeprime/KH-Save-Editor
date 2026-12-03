@@ -131,6 +131,39 @@ class KH1GummiMission {
     }
 }
 
+class KH1RoomString {
+    constructor(offset, length, buffer) {
+        this.offset = offset;
+        this.length = length;
+        this.buffer = buffer;
+    }
+    
+    get value() {
+        let arr = this.buffer.slice(this.offset, this.offset + this.length * 2);
+        arr = Encoding.stringToCode(new TextDecoder("Shift-JIS").decode(arr));
+        arr.forEach((a, i) => {
+            if (a == 0x3000)
+                arr[i] = 0x20
+            else if (a - 0xFEE0 > 0x20 && a - 0xFEE0 < 0x80)
+                arr[i] = a - 0xFEE0;
+        });
+        return Encoding.codeToString(arr);
+    }
+
+    set value(s) {
+        let arr = Encoding.stringToCode(s);
+        arr.forEach((a, i) => {
+            if (a == 0x20)
+                arr[i] = 0x3000
+            else if (a > 0x20 && a < 0x80)
+                arr[i] = a + 0xFEE0;
+        });
+        arr = Encoding.convert(arr, "SJIS", "UNICODE");
+        this.buffer.fill(0, this.offset, this.offset + this.length * 2);
+        this.buffer.set(arr.slice(0, this.length * 2), this.offset);
+    }
+}
+
 export default class KH1 {
     constructor(file, fm) {
         this.file = file;
@@ -155,7 +188,11 @@ export default class KH1 {
         this.level_sys = new dt.U32(0x08, this.sysdata);
         this.munny_sys = new dt.U32(0x0C, this.sysdata);
         this.playtime = new dt.U32(0x10, this.sysdata);
-        this.difficulty_sys = new dt.U32(0x14, this.sysdata);
+        this.room_sys = new KH1RoomString(0x14, 20, this.sysbuffer);
+        if (this.sysbuffer[0x15] == 0) { // Vanilla USA check
+            this.difficulty_sys = new dt.U32(0x14, this.sysdata);
+            this.room_sys = new KH1RoomString(0x18, 16, this.sysbuffer);
+        }
         if (this.fm)
             this.difficulty_sys = new dt.U32(0x38, this.sysdata);
     }
