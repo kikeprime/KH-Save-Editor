@@ -88,7 +88,7 @@ export class KHBBSAbility {
     
     set num_on(num) {
         this.state[0] &= ~0b111;
-        this.state[0] = num % 8;
+        this.state[0] += num % 8;
     }
     
     get num_unlocked() {
