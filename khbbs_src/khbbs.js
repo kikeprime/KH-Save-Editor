@@ -56,6 +56,22 @@ export default class KHBBS {
                 new h.KHBBSCommand(0x33FC+i*0x0A, this.data, this.fm)
             );
         }
+        this.abilities = [];
+        this.ability_list.forEach((name, i) => {
+            this.abilities[name] = new h.KHBBSAbility(name, 0x4CB0+i*0x04, this.data);
+        });
+        this.finishers = [];
+        for (let i = 0; i < 16; i++) {
+            this.finishers.push(
+                new h.KHBBSFinisher(0x53F0+i*0x08, this.data)
+            );
+        }
+        this.dlinks = [];
+        for (let i = 0; i < 20; i++) {
+            this.dlinks.push(
+                new h.KHBBSDLink(0x5470+i*0x08, this.data)
+            );
+        }
         this.character = new h.KHBBSCharacter(this.name, 0x5654, this.data, this.version);
         this.deck = new dt.U8(0x58D8, this.data);
         this.difficulty = new dt.U8(0x58FC, this.data);
@@ -70,6 +86,22 @@ export default class KHBBS {
                 new h.KHBBSCommand(0x3488+i*0x0A, this.data, this.fm)
             );
         }
+        this.abilities = {};
+        this.ability_list.forEach((name, i) => {
+            this.abilities[name] = new h.KHBBSAbility(name, 0x4D3C+i*0x04, this.data);
+        });
+        this.finishers = [];
+        for (let i = 0; i < 16; i++) {
+            this.finishers.push(
+                new h.KHBBSFinisher(0x561C+i*0x08, this.data)
+            );
+        }
+        this.dlinks = [];
+        for (let i = 0; i < 21; i++) {
+            this.dlinks.push(
+                new h.KHBBSDLink(0x5470+i*0x08, this.data)
+            );
+        }
         this.character = new h.KHBBSCharacter(this.name, 0x59A8, this.data, this.version);
         this.total_medals = new dt.U32(0xFBC8, this.data);
     }
@@ -79,6 +111,22 @@ export default class KHBBS {
         for (let i = 0; i < 0x200; i++) {
             this.commands.push(
                 new h.KHBBSCommand(0x3498+i*0x0A, this.data, this.fm)
+            );
+        }
+        this.abilities = {};
+        this.ability_list.forEach((name, i) => {
+            this.abilities[name] = new h.KHBBSAbility(name, 0x4D64+i*0x04, this.data);
+        });
+        this.finishers = [];
+        for (let i = 0; i < 16; i++) {
+            this.finishers.push(
+                new h.KHBBSFinisher(0x5644+i*0x08, this.data)
+            );
+        }
+        this.dlinks = [];
+        for (let i = 0; i < 21; i++) {
+            this.dlinks.push(
+                new h.KHBBSDLink(0x56C4+i*0x08, this.data)
             );
         }
         this.character = new h.KHBBSCharacter(this.name, 0x59D0, this.data, this.version);
@@ -111,7 +159,7 @@ export default class KHBBS {
                 <option value="Character">Character</option>
                 <option value="Commands">Commands</option>
                 <option value="Inventory">Inventory</option>
-                <option value="Jiminy's Journal">Reports</option>
+                <option value="Reports">Reports</option>
                 <option value="Config">Config</option>
                 <option value="Worlds">Worlds</option>
                 <option value="Misc">Misc</option>
@@ -140,7 +188,7 @@ export default class KHBBS {
                     tabs.create_inventory();
                     break;
                 }
-                case "Jiminy's Journal": {
+                case "Reports": {
                     tabs.create_journal();
                     break;
                 }
