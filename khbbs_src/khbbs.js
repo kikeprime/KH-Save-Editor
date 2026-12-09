@@ -36,6 +36,7 @@ export default class KHBBS {
         this.ver = new dt.U32(0x04, this.data);
         this.size = new dt.U32(0x08, this.data);
         this.checksum = new dt.U32(0x0C, this.data);
+        // this.difficulty = new dt.U8(0x11, this.data); // Zero EXP needs it to be displayed
         this.world = new dt.U8(0x14, this.data);
         this.room = new dt.U8(0x15, this.data);
         this.door = new dt.U8(0x16, this.data);
@@ -242,10 +243,12 @@ export default class KHBBS {
                     tabs.create_journal();
                     break;
                 }
+                */
                 case "Config": {
                     tabs.create_config();
                     break;
                 }
+                /*
                 case "Worlds": {
                     tabs.create_worlds();
                     break;
@@ -289,6 +292,7 @@ export default class KHBBS {
     toString() {
         return `KHBBS(
     Version: ${["Vanilla JP", "Vanilla USA", "Final Mix"][this.version]},
+    Difficulty: ${["Beginner", "Standard", "Proud", "Critical"][this.buffer[0x11]]},
     ${String(this.character).split("\n").join("\n    ")},
     Finisher Names: [
         ${String(this.finisher_names).split(",").join(",\n        ")},
