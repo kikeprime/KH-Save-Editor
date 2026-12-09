@@ -67,9 +67,9 @@ export class KHBBSCommand {
             .find(label => this.ability_dict[label] == this.ability.value);
         return `${name}(
     Level: ${this.level.value},
-    CP: ${this.hp.value},
+    CP: ${this.cp.value},
     Ability: ${ability},
-    State: ${this.state.value},
+    State: 0x${this.state.value.toString(16).toUpperCase().padStart(4, "0")},
 )`;
     }
 }
@@ -227,5 +227,105 @@ export class KHBBSFinisher {
     State: ${state},
     EXP: ${this.exp.value},
 )`;
+    }
+}
+
+export class KHBBSDeck {
+    constructor(offset, data, fm) {
+        this.offset = offset;
+        this.data = data;
+        this.fm = fm;
+        this.battle_commands = [];
+        for (let i = 0; i < 8; i++) {
+            this.battle_commands.push({
+                "id": new dt.S16(offset+0x00+i*0x06+0x00, data),
+                "unk": new dt.U32(offset+0x00+i*0x06+0x02, data),
+            });
+        }
+        this.action_commands = [];
+        for (let i = 0; i < 10; i++) {
+            this.action_commands.push({
+                "id": new dt.S16(offset+0x30+i*0x06+0x00, data),
+                "unk": new dt.U32(offset+0x30+i*0x06+0x02, data),
+            });
+        }
+        this.shotlock = {
+            "id": new dt.S16(offset+0x6C+0x00, data),
+            "unk": new dt.U32(offset+0x6C+0x02, data),
+        };
+        this.name_array = dt.Array(dt.U8, 16, offset+0x86, data);
+    }
+    
+    get name() {
+        const offset = this.offset + 0x86;
+        return new TextDecoder("Shift-JIS")
+            .decode(this.data.buffer.slice(offset, offset+0x10));
+    }
+    
+    toString() {
+        dicts(this);
+        const battle_commands = this.battle_commands
+            .map(command => {
+                if (command.id.value == -1)
+                    return "Empty";
+                if (khbbs)
+                    return String(khbbs.commands[command.id.value]);
+                else
+                    return command.id.value.toString(16).toUpperCase().padStart(4, "0");
+            })
+            .join(",\n");
+        const action_commands = this.action_commands
+            .map(command => {
+                if (command.id.value == -1)
+                    return "Empty";
+                if (khbbs)
+                    return String(khbbs.commands[command.id.value]);
+                else
+                    return command.id.value.toString(16).toUpperCase().padStart(4, "0");
+            })
+            .join(",\n");
+        const shotlock = this.shotlock.id.value == -1 ? "Empty" : khbbs ? String(khbbs.commands[this.shotlock.id.value]) : this.shotlock.id.value.toString(16).toUpperCase().padStart(4, "0");
+        return `${this.name}(
+    Battle Commands: [
+        ${battle_commands.split("\n").join("\n        ")},
+    ],
+    Action Commands: [
+        ${action_commands.split("\n").join("\n        ")},
+    ],
+    Shotlock: [
+        ${shotlock.split("\n").join("\n        ")},
+    ],
+)`;
+    }
+}
+
+export class KHBBSFinisherName {
+    constructor(offset, length, buffer) {
+        this.offset = offset;
+        this.length = length;
+        this.buffer = buffer;
+    }
+    
+    get value() {
+        let arr = this.buffer.slice(this.offset, this.offset + this.length * 2);
+        arr = Encoding.stringToCode(new TextDecoder("Shift-JIS").decode(arr));
+        arr.forEach((a, i) => {
+            // ToDo: Handle EU chars
+        });
+        return Encoding.codeToString(arr);
+    }
+
+    set value(s) {
+        let arr = Encoding.stringToCode(s);
+        arr.forEach((a, i) => {
+            // ToDo: Handle EU chars
+        });
+        arr = Encoding.convert(arr, "SJIS", "UNICODE");
+        this.buffer.fill(0, this.offset, this.offset + this.length * 2);
+        this.buffer.set(arr.slice(0, this.length * 2), this.offset);
+    }
+    
+    toString() {
+        return this.value;
     }
 }
