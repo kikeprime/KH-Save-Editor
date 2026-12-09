@@ -208,6 +208,15 @@ UNDER PORTING FROM DASH!!!
     - Resistances: Fire, Blizzard, Thunder, Dark
     - Arena Level
     - Arena Medals & Total Arena Medals
+- Commands:
+    - Decks:
+        - Equipped Deck
+        - Deck Name: No EU support yet so don't change them if you have EU characters. It's currently standard Shift-JIS.
+        - Action Commands
+        - Battle Commands
+        - Shotlock
+- Config:
+    - Difficulty
 
 ## KH0.2 features
 - Unlike the rest of the supported games, all slots are in one big file thus most config options affect all of them.

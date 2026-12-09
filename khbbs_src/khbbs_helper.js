@@ -258,8 +258,24 @@ export class KHBBSDeck {
     
     get name() {
         const offset = this.offset + 0x86;
-        return new TextDecoder("Shift-JIS")
-            .decode(this.data.buffer.slice(offset, offset+0x10));
+        let arr = this.data.buffer.slice(offset, offset + 0x10);
+        arr = Encoding.stringToCode(new TextDecoder("Shift-JIS").decode(arr));
+        arr.forEach((a, i) => {
+            // ToDo: Handle EU chars
+        });
+        return Encoding.codeToString(arr);
+    }
+
+    set name(s) {
+        const offset = this.offset + 0x86;
+        let arr = Encoding.stringToCode(s);
+        arr.forEach((a, i) => {
+            // ToDo: Handle EU chars
+        });
+        arr = Encoding.convert(arr, "SJIS", "UNICODE");
+        const buffer = new Uint8Array(this.data.buffer);
+        buffer.fill(0, offset, offset + 0x10);
+        buffer.set(arr.slice(0, 0x10), offset);
     }
     
     toString() {

@@ -230,11 +230,11 @@ export default class KHBBS {
                     tabs.create_character();
                     break;
                 }
-                /*
                 case "Commands": {
                     tabs.create_commands();
                     break;
                 }
+                /*
                 case "Inventory": {
                     tabs.create_inventory();
                     break;
